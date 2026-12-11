@@ -272,6 +272,21 @@
   .sess-pill{background:var(--primary-soft);color:var(--primary-dark);border-radius:999px;padding:2px 10px;font-weight:600;}
   .sess-pill.warm{background:#fdeedc;color:#9a5b0c;}
   .sess-actions{display:flex;gap:8px;}
+  .sess-pill.arch{background:#eceff3;color:#55606b;}
+  .sess-archives{margin-top:18px;}
+  .sess-archives>summary{cursor:pointer;font-weight:700;color:var(--primary-dark);padding:8px 2px;list-style:revert;}
+  .sess-archives .sessions-list{margin-top:8px;}
+  .sess-card.archived{background:#f7f9fb;}
+  .sess-card.archived .sess-title{color:#55606b;}
+  .archive-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);}
+  .archive-bar .muted{flex:1;min-width:220px;}
+  .archived-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#eceff3;color:#3d4852;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:600;}
+  .slot-devoir{font-size:.8rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border-radius:8px;padding:6px 10px;margin-bottom:10px;}
+  .slot-devoir.vide{background:#fdeedc;color:#9a5b0c;}
+  .slot-edit{font-size:.8rem;font-weight:600;background:#fff4e0;color:#8a5208;border:1px solid #f3d29c;border-radius:8px;padding:7px 10px;margin-bottom:10px;}
+  .fiche-card.editing{border-color:var(--accent);box-shadow:0 0 0 2px rgba(221,138,63,.35);}
+  .completed-row.editing{border-color:var(--accent);background:#fffaf2;}
+  .completed-row .edit-tag{font-size:.75rem;font-weight:700;color:#8a5208;}
   .modal-back{position:fixed;inset:0;background:rgba(13,46,66,.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;}
   .modal-back[hidden]{display:none !important;}
   .modal-box{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(13,46,66,.35);}
@@ -463,6 +478,10 @@
       <button class="btn" id="btn-back-hub">← Toutes les sessions</button>
       <div class="muted" id="dossier-info"></div>
     </div>
+    <div class="archived-banner" id="archived-banner" hidden>
+      <span>🗄 Ce devoir est archivé. Vous pouvez le consulter et modifier ses fiches.</span>
+      <button class="btn btn-sm" id="btn-unarchive">Désarchiver</button>
+    </div>
 
     <div class="card">
       <h2 style="margin-bottom:12px;">Session en cours</h2>
@@ -506,6 +525,10 @@
         </div>
       </div>
       <div id="completed-list" class="completed-list"></div>
+      <div class="archive-bar">
+        <div class="muted" id="archive-hint">Devoir terminé ? Archivez-le : il reste consultable dans « Devoirs archivés » et vous repartez sur un devoir vierge.</div>
+        <button class="btn btn-accent" id="btn-archive">🗄 Archiver le devoir</button>
+      </div>
     </div>
       </div>
   </section>
@@ -1327,7 +1350,22 @@ function syncSessionFields(){
   defaultNiveauEl.value = cur.niveauViseIdx;
   defaultBaselineEl.value = cur.baselineNote;
 }
-sessionTitreEl.addEventListener('input', () => { currentSession().titre = sessionTitreEl.value; persistSessions(); renderDossierBar(); });
+sessionTitreEl.addEventListener('input', () => {
+  const cur = currentSession();
+  cur.titre = sessionTitreEl.value;
+  /* toutes les fiches du devoir portent son titre, y compris celles déjà validées */
+  const t = sessionTitreEl.value.trim();
+  (cur.completed || []).forEach(f => { f.titreSeance = t; });
+  persistSessions(); renderDossierBar(); refreshSlotDevoir();
+});
+function slotDevoirHTML(){
+  const t = (sessionTitreEl.value || '').trim();
+  return t ? `📄 ${esc(t)}` : '⚠ Devoir sans titre : indiquez son nom en haut de la page';
+}
+function refreshSlotDevoir(){
+  const t = (sessionTitreEl.value || '').trim();
+  document.querySelectorAll('.slot-devoir').forEach(el => { el.innerHTML = slotDevoirHTML(); el.classList.toggle('vide', !t); });
+}
 sessionDateEl.addEventListener('input', () => { currentSession().date = sessionDateEl.value; persistSessions(); renderDossierBar(); });
 defaultNiveauEl.addEventListener('change', () => {
   currentSession().niveauViseIdx = Number(defaultNiveauEl.value);
@@ -1370,9 +1408,25 @@ function renderDossierBar(){
   if (!list || !info) return;
   const sorted = sessionsStore.list.slice().sort((a,b) =>
     (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
-  list.innerHTML = sorted.map(s => {
+  const actives = sorted.filter(s => !s.archived), archivees = sorted.filter(s => s.archived);
+  const card = s => {
     const enCours = inProgressCount(s);
     const vide = !enCours && !s.completed.length;
+    if (s.archived) return `<div class="sess-card archived" data-id="${s.id}">
+      <div class="sess-main">
+        <div class="sess-title">${esc(s.titre || 'Session sans titre')}</div>
+        <div class="sess-meta">
+          <span class="sess-pill">${esc(dossierDateFR(s.date))}</span>
+          <span class="sess-pill">${plural(s.completed.length, 'fiche terminée', 'fiches terminées')}</span>
+          <span class="sess-pill arch">archivé${s.archivedAt ? ' le ' + esc(dossierDateFR(s.archivedAt)) : ''}</span>
+        </div>
+      </div>
+      <div class="sess-actions">
+        <button class="btn sess-open" data-id="${s.id}">Consulter</button>
+        <button class="btn sess-unarch" data-id="${s.id}">Désarchiver</button>
+        <button class="btn btn-danger sess-del" data-id="${s.id}">Supprimer</button>
+      </div>
+    </div>`;
     return `<div class="sess-card ${s.id === sessionsStore.currentId ? 'current' : ''}" data-id="${s.id}">
       <div class="sess-main">
         <div class="sess-title">${esc(s.titre || 'Session sans titre')}</div>
@@ -1388,10 +1442,23 @@ function renderDossierBar(){
         <button class="btn btn-danger sess-del" data-id="${s.id}">Supprimer</button>
       </div>
     </div>`;
-  }).join('');
+  };
+  list.innerHTML = (actives.length ? actives.map(card).join('') :
+      '<div class="empty-msg">Aucun devoir en cours. Cliquez sur « + Nouvelle session » pour en démarrer un.</div>') +
+    (archivees.length ? `<details class="sess-archives"${sessionsStore.archivesOpen ? ' open' : ''}><summary>🗄 Devoirs archivés (${archivees.length})</summary>
+      <div class="sessions-list">${archivees.map(card).join('')}</div></details>` : '');
+  const det = list.querySelector('.sess-archives');
+  if (det) det.addEventListener('toggle', () => { sessionsStore.archivesOpen = det.open; persistSessions(); });
+  list.querySelectorAll('.sess-unarch').forEach(b => b.addEventListener('click', () => setArchived(b.dataset.id, false)));
   const cur = currentSession();
   info.textContent = `Session ouverte : ${plural(cur.completed.length, 'fiche terminée', 'fiches terminées')}, ` +
     `${plural(inProgressCount(cur), 'fiche en cours', 'fiches en cours')}. Tout est enregistré automatiquement.`;
+  const ban = document.getElementById('archived-banner');
+  if (ban) ban.hidden = !cur.archived;
+  const ab = document.getElementById('btn-archive');
+  if (ab) ab.hidden = !!cur.archived;
+  const ah = document.getElementById('archive-hint');
+  if (ah) ah.hidden = !!cur.archived;
   list.querySelectorAll('.sess-open').forEach(b => b.addEventListener('click', () => openSession(b.dataset.id)));
   list.querySelectorAll('.sess-del').forEach(b => b.addEventListener('click', () => deleteSession(b.dataset.id)));
 }
@@ -1417,6 +1484,37 @@ document.getElementById('btn-new-dossier').addEventListener('click', async () =>
   window.scrollTo(0, 0);
   toast('Nouvelle session créée');
 });
+function setArchived(id, val){
+  const s = sessionsStore.list.find(x => x.id === id);
+  if (!s) return;
+  s.archived = !!val;
+  if (val) s.archivedAt = todayISO(); else delete s.archivedAt;
+  persistSessions();
+  renderDossierBar();
+  toast(val ? 'Devoir archivé' : 'Devoir désarchivé : il est de nouveau dans vos sessions');
+}
+document.getElementById('btn-unarchive').addEventListener('click', () => setArchived(currentSession().id, false));
+document.getElementById('btn-archive').addEventListener('click', async () => {
+  const cur = currentSession();
+  const enCours = inProgressCount(cur);
+  let msg = `Archiver le devoir « ${cur.titre || 'Session sans titre'} » (${plural(cur.completed.length, 'fiche terminée', 'fiches terminées')}) ?\n\n` +
+    'Rien n\'est supprimé : le devoir reste consultable et modifiable dans « Devoirs archivés », et vous repartez sur un devoir vierge.';
+  if (enCours) msg += `\n\nAttention : ${plural(enCours, 'fiche non validée est conservée', 'fiches non validées sont conservées')} telle quelle dans l'archive.`;
+  if (!(await askConfirm(msg, { okLabel: 'Archiver le devoir' }))) return;
+  setArchived(cur.id, true);
+  const nom = await askText('Nouveau devoir', 'Quel est le titre du prochain devoir ? Il sera inscrit sur toutes les fiches et les PDF de ce devoir. (Annuler : revenir à la liste des sessions.)', '', 'Titre du devoir', 'Commencer le devoir');
+  if (nom === null){ renderDossierBar(); showWork(false); window.scrollTo(0, 0); return; }
+  const s = newSession(nom.trim() || 'Nouveau devoir', todayISO(), cur.niveauViseIdx, cur.baselineNote);
+  s.slotsState.nb = cur.slotsState.nb;
+  s.slotsState.slots.forEach((x, k) => { x.modeleId = cur.slotsState.slots[k].modeleId; });
+  sessionsStore.list.push(s);
+  sessionsStore.currentId = s.id;
+  loadCurrentSession();
+  renderDossierBar();
+  showWork(true);
+  window.scrollTo(0, 0);
+  toast('Nouveau devoir prêt');
+});
 async function deleteSession(id){
   const target = sessionsStore.list.find(x => x.id === id);
   if (!target) return;
@@ -1428,7 +1526,10 @@ async function deleteSession(id){
   if (!sessionsStore.list.length){
     sessionsStore.list.push(newSession('', todayISO(), target.niveauViseIdx, target.baselineNote));
   }
-  if (sessionsStore.currentId === id) sessionsStore.currentId = sessionsStore.list[sessionsStore.list.length - 1].id;
+  if (sessionsStore.currentId === id){
+    const act = sessionsStore.list.filter(x => !x.archived);
+    sessionsStore.currentId = (act.length ? act[act.length - 1] : sessionsStore.list[sessionsStore.list.length - 1]).id;
+  }
   loadCurrentSession();
   persistSessions();
   renderDossierBar();
@@ -1472,7 +1573,8 @@ function renderSession(){
     const slot = slotsState.slots[i];
     const tpl = slot.modeleId ? findTemplate(slot.modeleId) : null;
     const card = document.createElement('div');
-    card.className = 'fiche-card';
+    const editing = !!slot.editId;
+    card.className = 'fiche-card' + (editing ? ' editing' : '');
     card.innerHTML = `
       <div class="fiche-head" style="flex-wrap:wrap;">
         <span class="slotnum">${i+1}</span>
@@ -1487,6 +1589,8 @@ function renderSession(){
         </select>
       </div>
       <div class="fiche-body">
+        <div class="slot-devoir${(sessionTitreEl.value || '').trim() ? '' : ' vide'}">${slotDevoirHTML()}</div>
+        ${editing ? '<div class="slot-edit">✎ Modification d\'une fiche déjà validée : elle sera remplacée quand vous enregistrerez.</div>' : ''}
         <div class="field" style="margin-bottom:10px;">
           <input type="text" class="slot-prenom" data-slot="${i}" placeholder="Prénom de l'élève" value="${esc(slot.prenom)}">
         </div>
@@ -1497,8 +1601,8 @@ function renderSession(){
         <div class="val"><span class="slot-score-val">0</span><small> / 20</small></div>
       </div>
       <div class="fiche-foot">
-        <button class="btn slot-clear" data-slot="${i}">Vider</button>
-        <button class="btn btn-primary slot-validate" data-slot="${i}">✓ Valider la fiche</button>
+        <button class="btn slot-clear" data-slot="${i}">${editing ? 'Annuler la modification' : 'Vider'}</button>
+        <button class="btn btn-primary slot-validate" data-slot="${i}">${editing ? '✓ Enregistrer les modifications' : '✓ Valider la fiche'}</button>
       </div>
     `;
     fichesGridEl.appendChild(card);
@@ -1581,9 +1685,11 @@ function renderSession(){
       saveLS(LS_SLOTS, slotsState);
     });
     card.querySelector('.slot-clear').addEventListener('click', () => {
-      slot.prenom = ''; slot.scores = {}; slot.commentaires = {};
+      const wasEditing = !!slot.editId;
+      slot.prenom = ''; slot.scores = {}; slot.commentaires = {}; delete slot.editId;
       saveLS(LS_SLOTS, slotsState);
       renderSession();
+      if (wasEditing){ renderCompletedList(); toast('Modification annulée : la fiche validée n\'a pas changé'); }
     });
     card.querySelector('.slot-validate').addEventListener('click', async () => {
       if (!tpl){ toast('Choisissez un modèle'); return; }
@@ -1610,11 +1716,12 @@ function renderSession(){
       const baselineNote = slot.baselineNote ?? DEFAULT_BASELINE_NOTE;
       const score = computeScore(slot.scores, tpl.critereIds, targetIdx, baselineNote);
       const ficheTmp = { niveauViseIdx: targetIdx, niveauViseLabel: LEVELS[targetIdx].code, criteres: critDetails };
-      const choix = await pickAxes(ficheTmp, slot.prenom.trim(), score);
+      const ancienne = slot.editId ? completed.find(f => f.id === slot.editId) : null;
+      const choix = await pickAxes(ficheTmp, slot.prenom.trim(), score, ancienne);
       if (choix === null) return;
       const axes = choix.axes;
-      completed.push({
-        id: uid(),
+      const fiche = {
+        id: ancienne ? ancienne.id : uid(),
         prenom: slot.prenom.trim(),
         modeleNom: tpl.nom,
         typeActivite: tpl.typeActivite,
@@ -1625,14 +1732,25 @@ function renderSession(){
         niveauViseIdx: targetIdx,
         niveauViseLabel: LEVELS[targetIdx].code,
         criteres: critDetails,
-        axes
-      });
+        axes,
+        /* données brutes, pour pouvoir rouvrir la fiche et la modifier */
+        modeleId: tpl.id,
+        critIds: tpl.critereIds.slice(),
+        scores: { ...slot.scores },
+        commentaires: { ...slot.commentaires },
+        baselineNote
+      };
+      if (ancienne){
+        fiche.date = ancienne.date || fiche.date;
+        const k = completed.findIndex(f => f.id === ancienne.id);
+        if (k >= 0) completed[k] = fiche; else completed.push(fiche);
+      } else completed.push(fiche);
       saveLS(LS_COMPLETED, completed);
-      slot.prenom = ''; slot.scores = {}; slot.commentaires = {};
+      slot.prenom = ''; slot.scores = {}; slot.commentaires = {}; delete slot.editId;
       saveLS(LS_SLOTS, slotsState);
       renderSession();
       renderCompletedList();
-      toast('Fiche enregistrée');
+      toast(ancienne ? 'Fiche modifiée' : 'Fiche enregistrée');
     });
   }
 }
@@ -1643,23 +1761,73 @@ function renderCompletedList(){
     el.innerHTML = '<div class="empty-msg">Aucune fiche terminée pour le moment.</div>';
     return;
   }
+  const enEdition = new Set(slotsState.slots.map(x => x.editId).filter(Boolean));
   el.innerHTML = completed.slice().reverse().map(f => `
-    <div class="completed-row" data-id="${f.id}">
-      <div class="name">${esc(f.prenom)} <span class="muted">(${esc(f.modeleNom)})</span></div>
+    <div class="completed-row${enEdition.has(f.id) ? ' editing' : ''}" data-id="${f.id}">
+      <div class="name">${esc(f.prenom)} <span class="muted">(${esc(f.modeleNom)})</span>${enEdition.has(f.id) ? ' <span class="edit-tag">✎ en cours de modification</span>' : ''}</div>
       <div class="score" style="color:${scoreColor(f.score)};">${f.score} / 20</div>
+      <button class="btn btn-sm comp-edit" data-id="${f.id}" title="Rouvrir la fiche pour changer le prénom, un critère, un commentaire ou la note">✎ Modifier</button>
       <button class="btn btn-sm comp-dl" data-id="${f.id}">⬇ PDF</button>
       <button class="btn btn-sm btn-danger comp-del" data-id="${f.id}">🗑</button>
     </div>
   `).join('');
   el.querySelectorAll('.comp-dl').forEach(b => b.addEventListener('click', () => downloadPDF([completed.find(f=>f.id===b.dataset.id)])));
+  el.querySelectorAll('.comp-edit').forEach(b => b.addEventListener('click', () => editFiche(b.dataset.id)));
   el.querySelectorAll('.comp-del').forEach(b => b.addEventListener('click', async () => {
     if (!(await askConfirm('Supprimer cette fiche terminée ?'))) return;
     completed = completed.filter(f=>f.id!==b.dataset.id);
     saveLS(LS_COMPLETED, completed);
+    slotsState.slots.forEach(x => { if (x.editId === b.dataset.id) delete x.editId; });
+    saveLS(LS_SLOTS, slotsState);
+    renderSession();
     renderCompletedList();
   }));
 }
 
+/* Rouvre une fiche validée dans un emplacement libre pour la modifier */
+async function editFiche(id){
+  const f = completed.find(x => x.id === id);
+  if (!f) return;
+  const dejaIdx = slotsState.slots.findIndex(x => x.editId === id);
+  if (dejaIdx >= 0){
+    if (dejaIdx >= slotsState.nb){ slotsState.nb = dejaIdx + 1; saveLS(LS_SLOTS, slotsState); renderSession(); }
+    fichesGridEl.children[dejaIdx]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const tpl = (f.modeleId && findTemplate(f.modeleId)) || templates.find(t => t.nom === f.modeleNom);
+  if (!tpl){ toast('Le modèle de cette fiche a été supprimé : elle ne peut plus être rouverte'); return; }
+  let scores = {}, commentaires = {};
+  if (f.scores){
+    scores = { ...f.scores }; commentaires = { ...(f.commentaires || {}) };
+  } else {
+    /* fiche validée avant cette version : on retrouve les niveaux dans l'ordre des critères du modèle */
+    const ids = tpl.critereIds;
+    (f.criteres || []).forEach((c, k) => {
+      const cid = ids[k];
+      if (!cid) return;
+      if (c.levelIdx !== undefined && c.levelIdx !== null) scores[cid] = c.levelIdx;
+      if (c.commentaire) commentaires[cid] = c.commentaire;
+    });
+    if ((f.criteres || []).length !== ids.length &&
+        !(await askConfirm('Le modèle de cette fiche a changé depuis sa validation : certains critères risquent d\'être décalés. Vérifiez-les avant d\'enregistrer. Continuer ?', { okLabel: 'Rouvrir la fiche' }))) return;
+  }
+  let k = slotsState.slots.findIndex((x, j) => j < slotsState.nb && !x.editId && !slotInProgress(x));
+  if (k < 0 && slotsState.nb < 4){ k = slotsState.nb; slotsState.nb++; }
+  if (k < 0){ toast('Les 4 fiches sont occupées : validez ou videz-en une, puis recommencez'); return; }
+  const slot = slotsState.slots[k];
+  slot.modeleId = tpl.id;
+  slot.prenom = f.prenom || '';
+  slot.scores = scores;
+  slot.commentaires = commentaires;
+  slot.niveauViseIdx = (typeof f.niveauViseIdx === 'number') ? f.niveauViseIdx : currentSession().niveauViseIdx;
+  slot.baselineNote = (typeof f.baselineNote === 'number') ? f.baselineNote : currentSession().baselineNote;
+  slot.editId = f.id;
+  saveLS(LS_SLOTS, slotsState);
+  renderSession();
+  renderCompletedList();
+  fichesGridEl.children[k]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast(`Fiche de ${f.prenom} rouverte (emplacement ${k + 1})`);
+}
 document.getElementById('btn-download-all').addEventListener('click', saveFichesInFolder);
 document.getElementById('btn-print-all').addEventListener('click', () => {
   if (completed.length === 0){ toast('Aucune fiche à télécharger'); return; }
@@ -1701,7 +1869,7 @@ function encouragement(fiche){
 }
 
 function axeText(c, fiche){ return adviceParts(c, fiche).body; }
-function pickAxes(fiche, prenom, score){
+function pickAxes(fiche, prenom, score, ancienne){
   const T = fiche.niveauViseIdx;
   const { faibles } = buildAdvice(fiche);
   const items = faibles.map(c => ({ c, gap: (c.levelIdx === null ? 99 : T - c.levelIdx) }));
@@ -1709,14 +1877,19 @@ function pickAxes(fiche, prenom, score){
   return new Promise(resolve => {
     const back = document.createElement('div');
     back.className = 'modal-back';
+    /* en modification : on garde la note ajustée si le calcul n'a pas bougé, et les conseils déjà choisis */
+    const prevAx = (ancienne && Array.isArray(ancienne.axes)) ? ancienne.axes : null;
+    const noteInit = (ancienne && ancienne.scoreCalcule === score && typeof ancienne.score === 'number') ? ancienne.score : score;
+    const coche = (it, i) => prevAx ? prevAx.some(a => a.libelle === it.c.libelle) : i < 3;
+    const texte = it => { const a = prevAx && prevAx.find(x => x.libelle === it.c.libelle); return a ? a.texte : axeText(it.c, fiche); };
     back.innerHTML = `<div class="modal-box wide" role="dialog" aria-modal="true">
-      <h3>Validation de la fiche de ${esc(prenom)}</h3>
-      <div class="ax-note"><label for="ax-score">Note finale /20</label><input type="number" id="ax-score" min="0" max="20" step="0.5" value="${score}"><span class="muted">calculée : ${score} (modifiable, par pas de 0,5)</span></div>
+      <h3>${ancienne ? 'Modification' : 'Validation'} de la fiche de ${esc(prenom)}</h3>
+      <div class="ax-note"><label for="ax-score">Note finale /20</label><input type="number" id="ax-score" min="0" max="20" step="0.5" value="${noteInit}"><span class="muted">calculée : ${score}${ancienne ? ` · note précédente : ${ancienne.score}` : ''} (modifiable, par pas de 0,5)</span></div>
       ${items.length ? '<div class="muted" style="font-size:14px;margin-bottom:12px;">Coche les conseils à garder sur la fiche (les 3 plus éloignés du niveau visé sont cochés). Tu peux modifier chaque texte.</div>' : '<div class="muted" style="margin-bottom:12px;">Tous les critères atteignent le niveau visé : aucun axe de progression à proposer.</div>'}
-      <div class="ax-list">${items.map((it, i) => `<div class="ax-item${i < 3 ? '' : ' off'}" data-i="${i}">
-        <label><input type="checkbox" class="ax-chk"${i < 3 ? ' checked' : ''}> ${esc(it.c.libelle)} <span class="ax-gap">(${esc(it.c.levelCode)})</span></label>
-        <textarea class="ax-txt">${esc(axeText(it.c, fiche))}</textarea></div>`).join('')}</div>
-      <div class="modal-actions"><button class="btn" type="button" id="ax-cancel">Annuler</button><button class="btn btn-primary" type="button" id="ax-ok">Valider la fiche</button></div></div>`;
+      <div class="ax-list">${items.map((it, i) => `<div class="ax-item${coche(it, i) ? '' : ' off'}" data-i="${i}">
+        <label><input type="checkbox" class="ax-chk"${coche(it, i) ? ' checked' : ''}> ${esc(it.c.libelle)} <span class="ax-gap">(${esc(it.c.levelCode)})</span></label>
+        <textarea class="ax-txt">${esc(texte(it))}</textarea></div>`).join('')}</div>
+      <div class="modal-actions"><button class="btn" type="button" id="ax-cancel">Annuler</button><button class="btn btn-primary" type="button" id="ax-ok">${ancienne ? 'Enregistrer les modifications' : 'Valider la fiche'}</button></div></div>`;
     document.body.appendChild(back);
     back.querySelectorAll('.ax-chk').forEach(ch => ch.addEventListener('change', () => ch.closest('.ax-item').classList.toggle('off', !ch.checked)));
     const close = v => { back.remove(); document.removeEventListener('keydown', onKey, true); resolve(v); };
