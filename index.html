@@ -4,13 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grilles d'évaluation CECRL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1f2937;--muted:#5b6675;--bg:#f4f5f9;--card:#fff;--line:#e3e6ee;--brand:#3b3f8f;--brand-d:#262a66;}
+  :root{--ink:#1f2937;--muted:#5b6675;--bg:#f4f5f9;--card:#fff;--line:#e3e6ee;--brand:#2a3585;--brand-d:#14205a;--md:#14205a;--md-red:#c8102e;}
   *{box-sizing:border-box;}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
-  header{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;padding:34px 20px 30px;}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+  header{background:radial-gradient(700px 260px at 85% -40%,rgba(255,255,255,.14),transparent 60%),linear-gradient(120deg,var(--brand),var(--brand-d) 110%);color:#fff;padding:34px 20px 36px;position:relative;}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#d6564a 0 12.5%,#e0793a 12.5% 25%,#e1912f 25% 37.5%,#e2a52f 37.5% 50%,#cbbe3c 50% 62.5%,#9dbd3f 62.5% 75%,#63ab5b 75% 87.5%,#2e8b57 87.5%);}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .art{flex:none;position:relative;width:230px;height:120px;}
+  .art span{position:absolute;width:76px;height:76px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));transition:transform .2s;}
+  .art span svg{width:100%;height:100%;display:block;}
+  .art span:nth-child(1){left:0;top:30px;transform:rotate(-12deg);}
+  .art span:nth-child(2){left:38px;top:4px;transform:rotate(-4deg);}
+  .art span:nth-child(3){left:77px;top:26px;transform:rotate(3deg);z-index:2;width:84px;height:84px;}
+  .art span:nth-child(4){left:122px;top:2px;transform:rotate(9deg);}
+  .art span:nth-child(5){left:154px;top:36px;transform:rotate(15deg);}
+  .art:hover span{transform:translateY(-4px) rotate(0);}
+  @media(max-width:640px){.art{display:none;}}
+  .ids{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .ids span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px 4px 6px;}
+  .ids i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.6);}
   .wrap{max-width:980px;margin:0 auto;}
-  header h1{margin:0 0 6px;font-size:28px;letter-spacing:-.01em;}
+  header h1{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.015em;}
   header p{margin:0;opacity:.88;max-width:640px;}
   main{padding:26px 20px 40px;}
   .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;}
@@ -36,14 +54,18 @@
 </head>
 <body>
 <header><div class="wrap">
+  <div class="head"><div>
   <h1>Grilles d'évaluation CECRL</h1>
-  <p>Choisissez l'outil adapté à l'évaluation : fiches de notation personnalisables, repères du CECRL 2021 et fiche de retour pour chaque élève.</p>
+  <p>Choisissez l'outil adapté : fiches de notation personnalisables, repères du CECRL 2021, notation de l'écrit du bac et suivi des dossiers, avec une fiche de retour pour chaque élève.</p>
+  </div><div class="art" id="art" aria-hidden="true"></div></div>
+  <div class="ids" aria-label="Couleurs des outils"><span style="--c:#1b6aa5"><i></i>Oral</span><span style="--c:#2fb5a5"><i></i>Écrit</span><span style="--c:#8f6bff"><i></i>Écrit du bac</span><span style="--c:#de4d80"><i></i>Suivi</span><span style="--c:#d9822b"><i></i>Créer une grille</span></div>
 </div></header>
 <main><div class="wrap">
   <div class="bar" id="bar">
     <button class="chip" data-f="tous" aria-pressed="true">Tous</button>
     <button class="chip" data-f="Oral" aria-pressed="false">Oral</button>
     <button class="chip" data-f="Écrit" aria-pressed="false">Écrit</button>
+    <button class="chip" data-f="Suivi" aria-pressed="false">Suivi</button>
     <button class="chip" data-f="Créer une grille" aria-pressed="false">Créer une grille</button>
     <input class="search" id="q" type="search" placeholder="Rechercher une grille…" aria-label="Rechercher une grille">
   </div>
@@ -56,6 +78,8 @@
 /* Pour ajouter une grille : copier un bloc ci-dessous, puis renseigner le fichier, le titre, le type, la couleur et la description. */
 const ICONS = {
   oral: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gbo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8fb3"/><stop offset="1" stop-color="#1b4965"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gbo)"/><path d="M144 110H368a48 48 0 0 1 48 48V292a48 48 0 0 1-48 48H236L156 408V340H144a48 48 0 0 1-48-48V158a48 48 0 0 1 48-48Z" fill="#fff"/><rect x="146" y="240" width="42" height="50" rx="13" fill="#d6564a"/><rect x="204" y="204" width="42" height="86" rx="13" fill="#e2a52f"/><rect x="262" y="168" width="42" height="122" rx="13" fill="#9dbd3f"/><rect x="320" y="132" width="42" height="158" rx="13" fill="#2e8b57"/><circle cx="396" cy="120" r="46" fill="#e2a52f" stroke="#1b4965" stroke-width="10"/><path d="M376 120l14 14 28-30" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  synthese: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gbs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6bd6"/><stop offset="1" stop-color="#4a2577"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gbs)"/><g fill="#fff"><rect x="70" y="98" width="118" height="90" rx="18"/><rect x="70" y="211" width="118" height="90" rx="18"/><rect x="70" y="324" width="118" height="90" rx="18"/></g><g fill="#dccbf2"><rect x="92" y="124" width="74" height="12" rx="6"/><rect x="92" y="148" width="50" height="12" rx="6"/><rect x="92" y="237" width="74" height="12" rx="6"/><rect x="92" y="261" width="50" height="12" rx="6"/><rect x="92" y="350" width="74" height="12" rx="6"/><rect x="92" y="374" width="50" height="12" rx="6"/></g><path d="M196 143C246 143 246 256 290 256M196 256H290M196 369C246 369 246 256 290 256" stroke="#f6c77a" stroke-width="16" fill="none" stroke-linecap="round"/><rect x="288" y="144" width="156" height="224" rx="26" fill="#fff"/><g fill="#c4a8ea"><rect x="312" y="182" width="108" height="14" rx="7"/><rect x="312" y="212" width="108" height="14" rx="7"/><rect x="312" y="242" width="80" height="14" rx="7"/><rect x="312" y="272" width="108" height="14" rx="7"/><rect x="312" y="302" width="62" height="14" rx="7"/></g><circle cx="420" cy="352" r="40" fill="#f6c77a" stroke="#4a2577" stroke-width="9"/><text x="420" y="366" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="38" fill="#4a2577">20</text></svg>`,
+  suivi: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gbf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#de4d80"/><stop offset="1" stop-color="#7a1239"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gbf)"/><rect x="108" y="92" width="296" height="344" rx="34" fill="#fff"/><rect x="192" y="68" width="128" height="50" rx="18" fill="#f5c3d4"/><rect x="144" y="156" width="50" height="50" rx="12" fill="#1f43b8"/><rect x="144" y="238" width="50" height="50" rx="12" fill="#16803f"/><rect x="144" y="320" width="50" height="50" rx="12" fill="#c96a00"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M156 181l10 10 18-20"/><path d="M156 263l10 10 18-20"/><path d="M157 345h24"/></g><g fill="#f0d3de"><rect x="214" y="170" width="152" height="20" rx="10"/><rect x="214" y="252" width="124" height="20" rx="10"/><rect x="214" y="334" width="140" height="20" rx="10"/></g></svg>`,
   creer: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gbc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9822b"/><stop offset="1" stop-color="#8a3d10"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gbc)"/><rect x="92" y="110" width="270" height="292" rx="30" fill="#fff"/><rect x="92" y="110" width="270" height="62" rx="30" fill="#f3d9b8"/><rect x="92" y="142" width="270" height="30" fill="#f3d9b8"/><g fill="#d9b48a"><rect x="122" y="196" width="60" height="26" rx="8"/><rect x="198" y="196" width="60" height="26" rx="8"/><rect x="274" y="196" width="60" height="26" rx="8"/><rect x="122" y="240" width="60" height="26" rx="8"/><rect x="198" y="240" width="60" height="26" rx="8"/><rect x="274" y="240" width="60" height="26" rx="8"/><rect x="122" y="284" width="60" height="26" rx="8"/><rect x="198" y="284" width="60" height="26" rx="8"/></g><path d="M388 70l16 44 44 16-44 16-16 44-16-44-44-16 44-16z" fill="#fff"/><path d="M416 280l10 26 26 10-26 10-10 26-10-26-26-10 26-10z" fill="#f6c77a"/></svg>`,
   ecrit: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gbe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb5a5"/><stop offset="1" stop-color="#0e5a57"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gbe)"/><rect x="104" y="80" width="250" height="340" rx="34" fill="#fff"/><rect x="146" y="140" width="166" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="188" width="166" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="236" width="120" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="284" width="140" height="20" rx="10" fill="#b4dad5"/><g transform="rotate(38 372 330)"><rect x="346" y="190" width="52" height="170" rx="10" fill="#e2a52f"/><rect x="346" y="164" width="52" height="40" rx="12" fill="#d6564a"/><polygon points="346,360 398,360 372,418" fill="#f6e3bb"/><polygon points="361,391 383,391 372,418" fill="#0e5a57"/></g></svg>`
 };
@@ -66,6 +90,12 @@ const TOOLS = [
   { fichier: 'notation-ecrit.html', titre: 'Notation expression écrite avec feedbacks', type: 'Écrit', couleur: '#0f6b63', icone: 'ecrit',
     desc: 'Évaluer les productions et interactions écrites, avec une fiche de retour pour chaque élève.',
     points: ['Banque de critères CECRL 2021 (écrit)', '1 à 4 fiches de notation en parallèle', 'Fiche PDF élève d\'une page, avec conseils'] },
+  { fichier: 'notation-synthese.html', titre: 'Notation Synthèse : l\'écrit du bac LLCER', type: 'Écrit', couleur: '#6a3df0', icone: 'synthese',
+    desc: 'Noter la synthèse, la traduction ou la transposition sur les grilles officielles, en Première ou en Terminale.',
+    points: ['Grilles officielles et tableau de concordance', 'Synthèse seule, traduction seule, ou 16\u00a0+\u00a04', 'Bilan PDF coloré par élève et bilan de classe'] },
+  { fichier: 'suivi-dossiers.html', titre: 'Suivi des dossiers personnels', type: 'Suivi', couleur: '#b4235a', icone: 'suivi',
+    desc: 'Suivre l\'avancement des dossiers étape par étape, avec des coches de couleur datées et des commentaires.',
+    points: ['Étapes et colonnes de commentaires à la carte', 'Coches de couleur : fait, partiel, absent…', 'Récapitulatif PDF pour chaque élève'] },
   { fichier: 'CECRL_2021_interactif_v59.html', titre: 'CECRL 2021 interactif : de la tâche finale à la grille', type: 'Créer une grille', couleur: '#b45309', icone: 'creer',
     desc: 'Construire sa propre grille d\'évaluation à partir de la tâche finale de la séquence, en s\'appuyant sur les descripteurs du CECRL 2021.',
     points: ['Assistant guidé par l\'IA : de la tâche finale à la grille complète', 'Explorateur des 532 descripteurs du volume complémentaire', 'Export de la grille pour l\'évaluation'] }
@@ -79,7 +109,7 @@ function render(){
   grid.innerHTML = liste.map(x => `<a class="card" href="${esc(x.fichier)}" style="--c:${esc(x.couleur)}">
     <div class="top"><div class="ico">${ICONS[x.icone] || ''}</div><div><h2>${esc(x.titre)}</h2><span class="tag">${esc(x.type)}</span></div></div>
     <p>${esc(x.desc)}</p><ul>${x.points.map(p => '<li>' + esc(p) + '</li>').join('')}</ul>
-    <span class="go">Ouvrir la grille →</span></a>`).join('');
+    <span class="go">${x.type === 'Suivi' ? 'Ouvrir le suivi' : 'Ouvrir la grille'} →</span></a>`).join('');
   empty.style.display = liste.length ? 'none' : 'block';
 }
 document.getElementById('bar').addEventListener('click', e => {
@@ -89,6 +119,7 @@ document.getElementById('bar').addEventListener('click', e => {
   render();
 });
 q.addEventListener('input', render);
+document.getElementById('art').innerHTML = ['oral','ecrit','synthese','suivi','creer'].map(k => '<span>' + ICONS[k] + '</span>').join('');
 render();
 </script>
 </body>

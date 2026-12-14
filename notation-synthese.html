@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notation Synthèse</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22gbs%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239a6bd6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234a2577%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23gbs%29%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2270%22%20y%3D%2298%22%20width%3D%22118%22%20height%3D%2290%22%20rx%3D%2218%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22211%22%20width%3D%22118%22%20height%3D%2290%22%20rx%3D%2218%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22324%22%20width%3D%22118%22%20height%3D%2290%22%20rx%3D%2218%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23dccbf2%22%3E%3Crect%20x%3D%2292%22%20y%3D%22124%22%20width%3D%2274%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2292%22%20y%3D%22148%22%20width%3D%2250%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2292%22%20y%3D%22237%22%20width%3D%2274%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2292%22%20y%3D%22261%22%20width%3D%2250%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2292%22%20y%3D%22350%22%20width%3D%2274%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3Crect%20x%3D%2292%22%20y%3D%22374%22%20width%3D%2250%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3C/g%3E%3Cpath%20d%3D%22M196%20143C246%20143%20246%20256%20290%20256M196%20256H290M196%20369C246%20369%20246%20256%20290%20256%22%20stroke%3D%22%23f6c77a%22%20stroke-width%3D%2216%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22288%22%20y%3D%22144%22%20width%3D%22156%22%20height%3D%22224%22%20rx%3D%2226%22%20fill%3D%22%23fff%22/%3E%3Cg%20fill%3D%22%23c4a8ea%22%3E%3Crect%20x%3D%22312%22%20y%3D%22182%22%20width%3D%22108%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22212%22%20width%3D%22108%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22242%22%20width%3D%2280%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22272%22%20width%3D%22108%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22312%22%20y%3D%22302%22%20width%3D%2262%22%20height%3D%2214%22%20rx%3D%227%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22352%22%20r%3D%2240%22%20fill%3D%22%23f6c77a%22%20stroke%3D%22%234a2577%22%20stroke-width%3D%229%22/%3E%3Ctext%20x%3D%22420%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2238%22%20fill%3D%22%234a2577%22%3E20%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* VOICE : outil de correction vif et lisible, pour un prof pressé ; feedback en « tu » pour l'élève.
+   IDEA : la copie annotée au stylo de couleur : quatre familles de la grille officielle, quatre encres.
+   PICTURE : la note géante et ses quatre jauges colorées, puis les échelles 0, soit C1 cliquables.
+   COLOUR and TYPE : blanc franc, violet / sarcelle / corail / ambre par famille ; Outfit + Nunito Sans.
+   LAYOUT : barre de score collante, élèves à gauche, critères au centre ; tout s'empile sous 860px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5fb,#12111a);--sf:light-dark(#fff,#1c1b27);--ink:light-dark(#1b1830,#ecebf5);--mu:light-dark(#625e7a,#a29fb8);--ln:light-dark(#e2dfee,#33304a);
+--fC:light-dark(#6a3df0,#a58bff);--fO:light-dark(#08867f,#3fd0c4);--fG:light-dark(#d9483b,#ff8a7c);--fR:light-dark(#c98500,#ffc34d);--fT:light-dark(#c2187a,#ff7ac0);
+--L0:light-dark(#9a97ab,#77748c);--L1:light-dark(#d23f3f,#ff7b7b);--L2:light-dark(#e57a16,#ffa45c);--L3:light-dark(#c9a400,#ffd84d);--L4:light-dark(#2b74d4,#6fb0ff);--L5:light-dark(#1d9a5e,#55d895)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--fC);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 60px}
+header.top{padding:22px 0 14px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 26px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--fC) 16%,var(--sf)),color-mix(in srgb,var(--fO) 12%,var(--sf)) 45%,color-mix(in srgb,var(--fR) 14%,var(--sf)) 75%,color-mix(in srgb,var(--fG) 14%,var(--sf)));
+ border:1px solid var(--ln);box-shadow:0 10px 30px -18px color-mix(in srgb,var(--fC) 60%,transparent)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--L1) 0 20%,var(--L2) 20% 40%,var(--L3) 40% 60%,var(--L4) 60% 80%,var(--L5) 80%)}
+.prem .hero::after{background:linear-gradient(90deg,var(--L1) 0 25%,var(--L2) 25% 50%,var(--L3) 50% 75%,var(--L4) 75%)}
+.prem #artC1{opacity:.18}
+.brandrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.md-home{flex:none;width:52px;height:52px;line-height:0;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--fC) 40%,transparent));transition:transform .15s}.md-home svg{width:100%;height:100%}
+.md-home:hover{transform:translateY(-2px) rotate(-3deg)}
+.appfoot{text-align:center;color:var(--mu);font-size:12.5px;padding:0 20px 28px}
+.eyebrow{margin:0 0 2px;font:800 12px/1.2 Outfit,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--fC)}
+header.top h1{font-size:clamp(32px,4.6vw,48px);line-height:1.02;font-weight:800;letter-spacing:-.01em}
+header.top h1 span{background:linear-gradient(90deg,var(--fC),var(--fT) 55%,var(--fR));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips-h{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips-h span{font:700 13px/1 Outfit,system-ui,sans-serif;padding:6px 11px;border-radius:999px;color:light-dark(#fff,#12111a);background:var(--k,var(--fC))}
+.hero-art{width:clamp(110px,16vw,170px);height:auto;grid-row:span 2}
+.dos{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px 8px 6px 12px;max-width:560px}
+.dos span{font:800 12px Outfit,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+header.top .dos input{flex:1;border:0;background:none;box-shadow:none;padding:4px 2px;font-weight:700;color:var(--ink);font-size:16px;outline:0}
+.dos:focus-within{outline:3px solid var(--fC);outline-offset:2px}
+.lead{max-width:80ch;color:var(--mu);margin:10px 4px 0;font-size:14.5px}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{display:none}}
+.score{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 0;margin-bottom:18px}
+.score-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.who{font-family:Outfit;font-weight:700;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{display:block;font-family:"Nunito Sans";font-weight:600;font-size:13px;color:var(--mu)}
+.gauges{display:grid;grid-template-columns:repeat(var(--gc,4),minmax(0,1fr));gap:10px}
+.g{font-size:13px;font-weight:700}
+.g .bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden;margin-top:3px}
+.g .bar i{display:block;height:100%;border-radius:6px;transition:width .25s}
+.g span{float:right;font-variant-numeric:tabular-nums;color:var(--mu)}
+.big{display:flex;align-items:center;gap:10px;background:var(--fC);color:#fff;border-radius:18px;padding:8px 16px}
+.big b{font-family:Outfit;font-size:clamp(30px,4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.big em{font-style:normal;font-weight:700;font-size:13px;line-height:1.2;opacity:.9}
+@media(max-width:860px){.score-in{grid-template-columns:minmax(0,1fr) auto}.gauges{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:110px}
+@media(max-width:860px){aside{position:static}}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.panel h2{font-size:17px;margin-bottom:8px}
+.stu{list-style:none;margin:0;padding:0;max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.stu button{width:100%;display:flex;justify-content:space-between;gap:8px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;text-align:left;min-height:40px}
+.stu button:hover{background:var(--bg)}
+.stu button[aria-current=true]{border-color:var(--fC);background:color-mix(in srgb,var(--fC) 12%,transparent);font-weight:700}
+.stu .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stu .s{font-variant-numeric:tabular-nums;color:var(--mu);font-size:14px}
+input[type=text],textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btn{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:8px 12px;font-weight:700;min-height:40px}
+.btn:hover{border-color:var(--fC);color:var(--fC)}
+.btn.pri{background:var(--fC);border-color:var(--fC);color:#fff}
+.btn.pri:hover{color:#fff;filter:brightness(1.1)}
+.btn.warn{color:var(--fG)}.btn.armed{background:var(--fG);color:#fff;border-color:var(--fG)}
+.small{font-size:13px;color:var(--mu);margin:6px 0 0}
+main{display:flex;flex-direction:column;gap:26px}
+.fam{border-radius:20px;background:var(--sf);border:1px solid var(--ln);overflow:hidden}
+.fam-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 18px;color:#fff;background:var(--c)}
+.fam-h h2{font-size:21px}.fam-h p{margin:0;font-size:13px;opacity:.92}
+.fam-h b{font-family:Outfit;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crit{padding:14px 18px;border-top:1px solid var(--ln)}
+.crit:first-of-type{border-top:0}
+.ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ch h3{font-size:17px}.ch h3 small{font-family:"Nunito Sans";font-weight:600;color:var(--mu);font-size:13px}
+.ch .v{font-weight:800;font-variant-numeric:tabular-nums;color:var(--c)}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.lv{border:2px solid var(--ln);background:var(--bg);border-radius:12px;padding:6px 2px;min-height:48px;display:flex;flex-direction:column;align-items:center;line-height:1.1;transition:transform .12s,background .12s}
+.lv b{font-family:Outfit;font-size:17px;color:var(--k)}
+.lv span{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.lv:hover{border-color:var(--k)}
+.lv[aria-pressed=true]{background:var(--k);border-color:var(--k);transform:translateY(-2px)}
+.lv[aria-pressed=true] b,.lv[aria-pressed=true] span{color:#fff}
+.desc{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:640px){.desc{grid-template-columns:1fr}.scale{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.desc div{border-radius:12px;padding:9px 12px;font-size:14px;background:var(--bg)}
+.desc .d{border-left:5px solid var(--k,var(--ln))}
+.desc .f{background:color-mix(in srgb,var(--c) 9%,var(--sf))}
+.desc strong{display:block;font-size:12px;color:var(--mu);font-weight:700}
+.desc .ph{color:var(--mu);font-style:italic}
+details.all{margin-top:8px;font-size:14px}
+details.all summary{cursor:pointer;color:var(--mu);font-weight:700}
+details.all ul{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:4px}
+details.all li{padding-left:10px;border-left:4px solid var(--k)}
+.fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fb h3{font-size:17px;margin-bottom:6px}
+.fb ul{margin:0;padding-left:18px}.fb li{margin-bottom:5px}
+.plus h3{color:var(--L5)}.minus h3{color:var(--fG)}
+.empty{color:var(--mu);font-style:italic;list-style:none;margin-left:-18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:12px;color:var(--mu)}
+td{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:700;z-index:30}
+#print{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;color:#000}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  .pg{page-break-after:always;font-size:11pt;line-height:1.35}
+  .pg:last-child{page-break-after:auto}
+  .pg header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #6a3df0;padding-bottom:6px;margin-bottom:8px}
+  .pg h1{font-size:18pt}.pg .nt{font-family:Outfit;font-size:26pt;font-weight:800;color:#6a3df0}
+  .pg table{font-size:9.5pt;margin-bottom:8px}.pg th,.pg td{padding:3px 5px;border-bottom:1px solid #ccc;color:#000;white-space:normal}
+  .pg h2{font-size:12pt;margin:8px 0 3px}.pg ul{margin:0;padding-left:16px}.pg li{margin-bottom:2px}
+}
+.conv{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;margin-top:10px}
+.conv button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;min-height:40px;font-family:Outfit;font-weight:700;font-size:15px;color:var(--mu);padding:0}
+.conv button:disabled{opacity:.35;cursor:default}
+.conv button.in{border-color:var(--fC);color:var(--fC);background:color-mix(in srgb,var(--fC) 10%,var(--sf))}
+.conv button[aria-pressed=true]{background:var(--fC);color:#fff;border-color:var(--fC)}
+.convlab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:13px;color:var(--mu);margin-top:6px}
+.convlab b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.conv{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.f ul{margin:4px 0 0;padding-left:16px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.opt input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--fC)}
+.brs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:8px}
+.brs button{border:2px solid var(--ln);background:var(--bg);border-radius:10px;min-height:42px;font-family:Outfit;font-weight:700;font-size:16px}
+.brs button:hover{border-color:var(--fC)}
+.brs button[aria-pressed=true]{background:var(--fC);border-color:var(--fC);color:#fff}
+@media(max-width:600px){.brs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.legend span{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.tg-s{--t:#08767a}.mtext mark.tg-s{font-weight:600;border-bottom:2px solid currentColor;border-radius:4px 4px 0 0}
+.tg-i{--t:#6a3df0}.mtext mark.tg-i{font-weight:400;font-style:italic;text-decoration:underline dotted 2px;text-underline-offset:4px}
+.tg-v{--t:#c62f2f}.tg-a{--t:#2467c4}.tg-d{--t:#178a52}.tg-l{--t:#a86a00}
+.legend span,.mtext mark{background:color-mix(in srgb,var(--t) 16%,transparent);color:light-dark(var(--t),color-mix(in srgb,var(--t) 55%,#fff))}
+.mtext{font-size:16px;line-height:1.75;max-width:72ch}
+.mtext h3{font-size:18px;margin:18px 0 4px}
+.mtext p{margin:0 0 10px}
+.mtext mark{border-radius:4px;padding:1px 3px;font-weight:700}
+details.edit summary{cursor:pointer;color:var(--mu);font-weight:700;margin-top:8px}
+details.edit textarea{min-height:260px;font-size:14px;margin-top:8px}
+.fb ul{list-style:none;padding-left:0}
+.fb li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border-bottom:1px dashed var(--ln);padding:5px 0;margin:0}
+.fb li.off span{text-decoration:line-through;opacity:.45}
+.fb li.own span::before{content:"✎ ";color:var(--mu)}
+.fb .x{flex:none;border:1px solid var(--ln);background:var(--sf);border-radius:8px;min-width:34px;min-height:34px;font-weight:800;color:var(--mu)}
+.fb .x:hover{border-color:var(--fG);color:var(--fG)}
+.fb li.off .x:hover{border-color:var(--L5);color:var(--L5)}
+.addfb{display:flex;gap:6px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--ln);background:var(--bg);border-radius:14px;padding:6px 11px;font-size:13px;line-height:1.35;text-align:left;min-height:34px;max-width:100%}
+.chip:hover{border-color:var(--fC)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--fC) 14%,var(--sf));border-color:var(--fC);font-weight:700}
+.chip[aria-pressed=true]::before{content:"✓ ";color:var(--fC)}
+details.bank{margin-top:10px}
+details.bank summary{cursor:pointer;font-weight:700;color:var(--fC);font-size:14px}
+.fb [contenteditable]{outline:none;border-radius:6px;padding:1px 3px;cursor:text}
+.fb [contenteditable]:hover{background:var(--bg)}
+.fb [contenteditable]:focus{background:var(--bg);box-shadow:0 0 0 2px var(--fC)}
+.fb li.edited span::after{content:" ✎";color:var(--mu);font-size:12px}
+.stu .ok{color:var(--L5);font-weight:800}
+#valid[aria-pressed=true]{background:var(--L5);border-color:var(--L5)}
+.aud{align-items:center}
+.rdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;vertical-align:middle}
+#aRec.rec{background:var(--fG);border-color:var(--fG)}
+#aRec.rec .rdot{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#aRec.rec .rdot{animation:none}}
+.atime{font-family:Outfit;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;margin-left:6px}
+#aOut audio{width:100%;margin-top:10px}
+.bil .hp{font-size:12px;font-weight:700;color:var(--fC)}
+.optt{margin:0 0 6px;font-weight:700;font-size:14px}
+.tpts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.tpts button{border:2px solid var(--ln);background:var(--bg);border-radius:12px;min-width:56px;min-height:44px;font-family:Outfit;font-weight:700;font-size:17px}
+.tpts button[aria-pressed=true]{background:var(--fT);border-color:var(--fT);color:#fff}
+details.stats>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+details.stats>summary::-webkit-details-marker{display:none}
+details.stats>summary h2::before{content:"▸ ";color:var(--fC)}
+details.stats[open]>summary h2::before{content:"▾ "}
+.charts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:14px;align-items:start}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.charts h3{font-size:16px;margin-bottom:8px}
+.sb{margin-bottom:10px}
+.sb .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:3px}
+.sb .lab span{color:var(--mu);font-weight:600}
+.sb .track{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--bg)}
+.sb .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;min-width:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mu);margin-top:6px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.donut{display:flex;flex-direction:column;align-items:center}
+.donut svg{width:min(220px,100%);height:auto}
+.hist{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.hist li{border:1px solid var(--ln);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;background:var(--bg)}
+.hist li b{display:block}
+.hist li span{color:var(--mu);font-size:12px}
+.hist .x{flex:none;border:1px solid var(--ln);background:var(--sf);border-radius:8px;min-width:34px;min-height:34px;font-weight:800;color:var(--mu)}
+.hist .x.armed{background:var(--fG);color:#fff;border-color:var(--fG)}
+#archive.armed{background:var(--fG);border-color:var(--fG)}
+#progStu{font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);min-width:12em}
+.pchart{width:100%;height:auto;margin-top:12px;color:var(--ink)}
+.ptab td,.ptab th{text-align:center}
+.ptab td:first-child,.ptab th:first-child{text-align:left}
+.pchip{display:inline-block;min-width:2.6em;border-radius:7px;padding:2px 6px;color:#fff;font-weight:800;font-size:12px}
+.pmsg{margin:10px 0 0;font-weight:700}
+.prem #fams .lv[data-i="5"]{display:none}
+.prem #fams .scale{grid-template-columns:repeat(5,minmax(0,1fr))}
+.prem .lv[data-tl="5"]{display:none}
+.prem .scale:has(.lv[data-tl]){grid-template-columns:repeat(5,minmax(0,1fr))}
+.bil{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bil li{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.bil .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bil .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bil .nt{font-family:Outfit;font-weight:800;font-size:22px;color:var(--fC);white-space:nowrap}
+.bil .lvs{display:flex;gap:4px}
+.bil .lvs span{flex:1;text-align:center;border-radius:6px;color:#fff;font-weight:700;font-size:13px;padding:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="hero">
+      <div class="hero-tx">
+        <div class="brandrow"><a class="md-home" href="index.html" title="Accueil des grilles" aria-label="Retour à l'accueil des grilles"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gbs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6bd6"/><stop offset="1" stop-color="#4a2577"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gbs)"/><g fill="#fff"><rect x="70" y="98" width="118" height="90" rx="18"/><rect x="70" y="211" width="118" height="90" rx="18"/><rect x="70" y="324" width="118" height="90" rx="18"/></g><g fill="#dccbf2"><rect x="92" y="124" width="74" height="12" rx="6"/><rect x="92" y="148" width="50" height="12" rx="6"/><rect x="92" y="237" width="74" height="12" rx="6"/><rect x="92" y="261" width="50" height="12" rx="6"/><rect x="92" y="350" width="74" height="12" rx="6"/><rect x="92" y="374" width="50" height="12" rx="6"/></g><path d="M196 143C246 143 246 256 290 256M196 256H290M196 369C246 369 246 256 290 256" stroke="#f6c77a" stroke-width="16" fill="none" stroke-linecap="round"/><rect x="288" y="144" width="156" height="224" rx="26" fill="#fff"/><g fill="#c4a8ea"><rect x="312" y="182" width="108" height="14" rx="7"/><rect x="312" y="212" width="108" height="14" rx="7"/><rect x="312" y="242" width="80" height="14" rx="7"/><rect x="312" y="272" width="108" height="14" rx="7"/><rect x="312" y="302" width="62" height="14" rx="7"/></g><circle cx="420" cy="352" r="40" fill="#f6c77a" stroke="#4a2577" stroke-width="9"/><text x="420" y="366" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="38" fill="#4a2577">20</text></svg></a><p class="eyebrow" style="margin:0">Spécialité LLCER</p></div>
+        <h1>Notation <span>Synthèse</span></h1>
+        <div class="chips-h" id="hchips"></div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="8" y="78" width="26" height="34" rx="7" fill="var(--L1)"/><rect x="40" y="64" width="26" height="48" rx="7" fill="var(--L2)"/>
+        <rect x="72" y="50" width="26" height="62" rx="7" fill="var(--L3)"/><rect x="104" y="34" width="26" height="78" rx="7" fill="var(--L4)"/>
+        <rect x="136" y="16" width="26" height="96" rx="7" fill="var(--L5)" id="artC1"/>
+        <path d="M14 70 C60 60 110 30 168 8" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 5" opacity=".35"/>
+        <circle cx="180" cy="12" r="9" fill="var(--fC)"/><path d="M176 12l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <label class="dos"><span>Dossier</span><input type="text" id="dossier" placeholder="Titre du dossier ou du sujet"></label>
+    </div>
+    <p class="lead" id="hlead"></p>
+  </header>
+
+  <div class="score" aria-live="polite">
+    <div class="score-in">
+      <div class="who" id="who">Aucun élève<small>&nbsp;</small></div>
+      <div class="gauges" id="gauges"></div>
+      <div class="big"><b id="note">·</b><em>/20<br><span id="n16">·</span></em></div>
+    </div>
+    <div id="synbar"><div class="conv" id="conv" role="group" aria-label="Note sur 20"></div>
+    <div class="convlab"><span>Points score : <b id="raw">0</b></span><span id="plage">Choisissez des niveaux.</span><span>Sur 16 : note ÷ 5 × 4</span></div></div>
+  </div>
+
+  <div class="layout">
+    <aside>
+      <div class="panel">
+        <h2>Élèves</h2>
+        <ul class="stu" id="stu"></ul>
+        <div class="row">
+          <input type="text" id="newName" placeholder="Prénom" aria-label="Prénom de l'élève">
+          <button class="btn pri" id="add">Ajouter</button>
+        </div>
+        <p class="small">Collez une liste (un prénom par ligne) pour tout ajouter.</p>
+      </div>
+      <div class="panel">
+        <h2>Options du devoir</h2>
+        <p class="optt">Classe</p>
+        <div class="row" style="margin:0 0 12px;gap:14px"><label class="opt"><input type="radio" name="lvl" id="lvT"><span>Terminale</span></label><label class="opt"><input type="radio" name="lvl" id="lvP"><span>Première</span></label></div>
+        <p class="optt">Épreuve notée</p>
+        <label class="opt" style="margin-bottom:8px"><input type="checkbox" id="epSyn"><span>Synthèse</span></label>
+        <label class="opt" style="margin-bottom:8px"><input type="checkbox" id="epTrad"><span>Traduction</span></label>
+        <label class="opt" style="margin-bottom:14px"><input type="checkbox" id="epTransp"><span>Transposition<br><span class="small">L'une ou l'autre. Avec la synthèse : 16 + 4 points.</span></span></label>
+        <p class="optt">Options</p>
+        <label class="opt" style="margin-bottom:10px"><input type="checkbox" id="optModel"><span>Proposition de correction<br><span class="small">Facultatif : texte colorisé, en page 2 des fiches PDF.</span></span></label>
+        <label class="opt" style="margin-bottom:10px"><input type="checkbox" id="optAudio"><span>Commentaire audio<br><span class="small">Facultatif : enregistré au micro, joint au bilan de l'élève.</span></span></label>
+        <label class="opt"><input type="checkbox" id="optDraft"><span>Note de brouillon /10<br><span class="small">Sur la fiche PDF uniquement, hors note finale.</span></span></label>
+      </div>
+      <div class="panel">
+        <h2>Élève en cours</h2>
+        <label class="small" for="rename">Prénom</label>
+        <div class="row" style="margin-top:4px"><input type="text" id="rename" aria-label="Modifier le prénom"><button class="btn" id="renBtn">Renommer</button></div>
+        <div class="row">
+          <button class="btn pri" id="valid">Valider la fiche</button>
+          <button class="btn" id="reset">Remettre à zéro</button>
+          <button class="btn warn" id="del">Supprimer</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Devoirs de l'année</h2>
+        <ul class="hist" id="hist"></ul>
+        <button class="btn pri" id="archive">Archiver ce devoir</button>
+        <p class="small">Garde les niveaux et les notes de chaque élève, puis vide la grille pour le devoir suivant ; les élèves restent. Téléchargez les bilans avant : les audios sont effacés.</p>
+      </div>
+    </aside>
+
+    <main>
+      <section class="panel">
+        <h2>Importer une proposition · sauvegarde</h2>
+        <textarea id="io" style="min-height:70px" placeholder="Collez ici une sauvegarde ou des propositions de niveaux (JSON)."></textarea>
+        <div class="row">
+          <button class="btn" id="exp">Copier la sauvegarde</button>
+          <button class="btn" id="imp">Restaurer la sauvegarde</button>
+          <button class="btn pri" id="prop">Importer des propositions</button>
+        </div>
+        <p class="small">Propositions : [{"nom":"Léa","niveaux":{"contenu":"B2","coherence":"B1","correction":"B1","richesse":"B2"},"note":15,"traduction":{"niveau":"B2","points":7},"conseils":"…"}] (ou "transposition"). Les élèves absents de la liste sont créés ; vous gardez la main sur chaque niveau et sur la note.</p>
+      </section>
+
+      <section class="panel" id="brBlock" hidden>
+        <h2>Brouillon <span class="small">· /10, affiché sur la fiche PDF seulement</span></h2>
+        <div class="brs" id="brs" role="group" aria-label="Note de brouillon sur 10"></div>
+      </section>
+
+      <div id="fams"></div>
+      <section class="panel" id="synFb">
+        <h2>Retour à l'élève · synthèse</h2>
+        <div class="fb" style="margin-top:8px">
+          <div class="plus"><h3>Points forts</h3><ul id="fbP"></ul>
+            <details class="bank"><summary>Banque de points forts</summary><div class="chips" id="bankP"></div></details>
+            <div class="addfb"><input type="text" id="addP" placeholder="Ajouter un point fort"><button class="btn" data-add="P">Ajouter</button></div></div>
+          <div class="minus"><h3>Pour progresser</h3><ul id="fbM"></ul>
+            <details class="bank"><summary>Banque de conseils</summary><div class="chips" id="bankM"></div></details>
+            <div class="addfb"><input type="text" id="addM" placeholder="Ajouter un conseil"><button class="btn" data-add="M">Ajouter</button></div></div>
+        </div>
+      </section>
+      <div id="ttBlock"></div>
+      <section class="panel" id="ttFb">
+        <h2>Retour à l'élève · <span id="ttFbName">traduction</span></h2>
+        <div class="fb" style="margin-top:8px">
+          <div class="plus"><h3>Points forts</h3><ul id="fbTP"></ul>
+            <details class="bank"><summary>Banque de points forts</summary><div class="chips" id="bankTP"></div></details>
+            <div class="addfb"><input type="text" id="addTP" placeholder="Ajouter un point fort"><button class="btn" data-add="TP">Ajouter</button></div></div>
+          <div class="minus"><h3>Pour progresser</h3><ul id="fbTM"></ul>
+            <details class="bank"><summary>Banque de conseils</summary><div class="chips" id="bankTM"></div></details>
+            <div class="addfb"><input type="text" id="addTM" placeholder="Ajouter un conseil"><button class="btn" data-add="TM">Ajouter</button></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Conseils additionnels <span class="small">· un mot personnel, en fin de bilan</span></h2>
+        <textarea id="tips" placeholder="Un mot personnel, ajouté au retour et au bilan PDF." aria-label="Conseils additionnels"></textarea>
+        <div class="row"><button class="btn pri" id="copyFb">Copier le retour</button></div>
+      </section>
+
+      <section class="panel" id="audBlock" hidden>
+        <h2>Commentaire audio <span class="small">· facultatif, joint au bilan de l'élève</span></h2>
+        <div class="row aud">
+          <button class="btn pri" id="aRec"><span class="rdot"></span> Enregistrer</button>
+          <button class="btn" id="aPause" disabled>Pause</button>
+          <button class="btn" id="aStop" disabled>Terminer</button>
+          <span class="atime" id="aTime">0:00</span>
+        </div>
+        <div id="aOut"></div>
+        <p class="small" id="aMsg">Le fichier audio est compressé (environ 200 Ko par minute) et rangé à côté du PDF dans les téléchargements.</p>
+      </section>
+
+      <details class="panel stats" id="statsBox">
+        <summary><h2>Bilan de la classe</h2><span class="small" id="avg"></span></summary>
+        <div class="charts" id="charts"></div>
+        <div class="scroll" style="margin-top:16px"><table id="recap"></table></div>
+      </details>
+
+      <details class="panel stats" id="progBox">
+        <summary><h2>Progression des élèves</h2><span class="small" id="progSum"></span></summary>
+        <div class="row" style="margin-top:12px;align-items:center"><label class="small" for="progStu">Élève</label><select id="progStu"></select></div>
+        <div id="progOut"></div>
+      </details>
+
+
+      <section class="panel" id="modelBlock" hidden>
+        <h2>Proposition de correction <span class="small">· ajoutée en page 2 de chaque fiche PDF</span></h2>
+        <div class="legend"><span class="tg-v">verbes forts</span><span class="tg-a">adjectifs</span><span class="tg-d">adverbes</span><span class="tg-l">mots de liaison</span><span class="tg-s">citer une source</span><span class="tg-i" style="font-style:italic">implicite : ce que l'on déduit des documents</span></div>
+        <div class="mtext" id="mtext" lang="en-GB"></div>
+        <details class="edit" id="medit"><summary>Coller ou modifier le texte balisé</summary>
+          <p class="small">« ## » ouvre un titre ; une ligne vide sépare les paragraphes. Balises de couleur : v{verbe} a{adjectif} d{adverbe} l{mot de liaison} s{citation d'une source} i{phrase d'implicite}.</p>
+          <textarea id="mraw" lang="en-GB" spellcheck="false"></textarea>
+          <div class="row"><button class="btn pri" id="mask">Copier la demande pour un LLM</button><button class="btn warn" id="mreset">Vider le texte</button></div>
+          <p class="small">« Copier la demande » prépare la consigne à coller dans un LLM (Claude, ChatGPT, Le Chat, Gemini…) avec le sujet joint : il renvoie le texte déjà balisé, à coller ici.</p>
+        </details>
+      </section>
+
+      <section class="panel">
+        <h2>Bilans terminés <span class="small" id="bilCount"></span></h2>
+        <p class="small">Un bilan apparaît ici dès que les quatre critères sont évalués et la note retenue. Un PDF A4 par élève ; le ZIP contient un fichier séparé pour chacun.</p>
+        <div class="row"><button class="btn pri" id="zipAll">Tout télécharger (ZIP)</button></div>
+        <ul class="bil" id="bil"></ul>
+      </section>
+    </main>
+  </div>
+</div>
+<footer class="appfoot">Made by MissD - Co-créé avec IA générative - RGPD</footer>
+<div class="toast" id="toast" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const LV=["0","A1","A2","B1","B2","C1"],PTS=[0,3,5,10,20,30];
+const KC=["--L0","--L1","--L2","--L3","--L4","--L5"];
+/* Tableau de conversion officiel, expression écrite */
+const CONVT=[{a:0,b:4,l:"",n:[0]},{a:5,b:19,l:"A1 / A2",n:[1,2,3,4]},{a:20,b:29,l:"A2 / A2+",n:[5,6,7]},{a:30,b:39,l:"A2+ / B1-",n:[8,9,10]},
+ {a:40,b:59,l:"B1 / B1+",n:[11,12,13]},{a:60,b:79,l:"B1+ / B2-",n:[14,15,16]},{a:80,b:99,l:"B2 / B2+",n:[17,18,19]},{a:100,b:120,l:"de B2+ à C1",n:[20]}];
+/* Fin de Première : niveaux A1 à B2, 80 points au maximum */
+const CONVP=[{a:0,b:0,l:"",n:[0]},{a:1,b:12,l:"A1",n:[1,2,3,4]},{a:13,b:20,l:"A2",n:[5,6,7]},{a:21,b:29,l:"A2+",n:[8,9,10]},
+ {a:30,b:39,l:"B1-",n:[11,12,13]},{a:40,b:59,l:"B1",n:[14,15,16]},{a:60,b:69,l:"B2-",n:[17,18]},{a:70,b:80,l:"B2",n:[19,20]}];
+const PRE=()=>typeof S!=="undefined"&&S&&S.lvl==="P";
+const CV=()=>PRE()?CONVP:CONVT,MX=()=>PRE()?20:30,TOT=()=>PRE()?80:120;
+const CR=[
+{id:"contenu",s:"Contenu",col:"--fC",t:"Qualité du contenu",o:"Traiter le sujet, comprendre les enjeux du dossier",
+ d:["Peut simplement amorcer une production écrite en lien avec le sujet.","Peut traiter quelques aspects du sujet, même si la production est superficielle.","Peut, dans l'ensemble, traiter le sujet et produire un écrit relativement pertinent, qui prend appui sur la compréhension des principaux enjeux (inter)culturels du dossier.","Peut traiter le sujet et produire un écrit globalement pertinent, qui prend appui sur une compréhension satisfaisante du dossier, notamment dans ses enjeux (inter)culturels.","Peut traiter le sujet et produire un écrit pertinent qui prend appui sur une compréhension fine du dossier, notamment dans ses enjeux (inter)culturels."],
+ f:[["Rédige le corps de la synthèse : c'est lui qui porte l'essentiel de la note."],
+  ["Relis la consigne et vérifie que chaque paragraphe y répond directement.","Au brouillon, repère l'idée principale de chaque document avant de rédiger."],
+  ["Fais la liste des questions ou pistes de la consigne avant de rédiger, et vérifie que chacune est traitée.","Dépasse le relevé littéral : demande-toi ce que chaque document laisse entendre."],
+  ["Développe davantage : chaque idée doit être expliquée et appuyée sur les documents.","Exploite davantage l'implicite et le point de vue de chaque source."],
+  ["Consigne traitée avec pertinence et bonne compréhension des enjeux.","Pour viser le C1, mobilise tes connaissances culturelles et nuance l'analyse des sources."],
+  ["Traitement pertinent et nuancé, appuyé sur une lecture fine du dossier et des connaissances pertinentes."]]},
+{id:"coherence",s:"Cohérence",col:"--fO",t:"Cohérence dans la construction du discours",o:"Construire, relier, faire dialoguer les documents",
+ d:["Peut énumérer quelques informations contenues dans le dossier.","Peut exposer quelques idées du dossier en utilisant des connecteurs élémentaires.","Peut produire un écrit structuré dans l'ensemble mettant en évidence les idées principales du dossier.","Peut produire un écrit structuré mettant en évidence les principaux réseaux de sens entre les différents documents.","Peut produire un écrit nuancé et clairement structuré qui met globalement en évidence la cohérence interne du dossier, grâce à des outils linguistiques appropriés."],
+ f:[["Organise ta synthèse en parties et fais dialoguer les documents : c'est le cœur de l'exercice."],
+  ["Regroupe tes idées en paragraphes, un paragraphe par idée.","Exploite tous les documents, y compris l'image."],
+  ["Ne résume pas les documents un par un : construis chaque paragraphe autour d'une idée appuyée sur plusieurs documents.","Ouvre chaque paragraphe par une phrase qui en donne l'idée."],
+  ["Montre les liens : dis en quoi les documents se rejoignent ou s'opposent (whereas, likewise, in contrast).","Équilibre tes parties, évite les redites et varie tes connecteurs."],
+  ["Écrit bien construit, documents croisés avec efficacité.","Pour viser le C1, nuance les rapprochements (un document peut confirmer, compléter ou relativiser un autre) et soigne les transitions."],
+  ["Écrit nuancé et rigoureux : les documents dialoguent avec finesse."]]},
+{id:"correction",s:"Correction",col:"--fG",t:"Correction de la langue écrite",o:"Écrire juste",
+ d:["Peut produire un texte globalement compréhensible, mais dont la lecture est peu aisée.","Peut produire un texte immédiatement compréhensible malgré des erreurs fréquentes.","Peut démontrer une bonne maîtrise des structures simples et courantes. Les erreurs sur les structures simples ne gênent pas la lecture.","Peut démontrer une bonne maîtrise des structures simples et courantes. Les erreurs sur les structures complexes ne donnent pas lieu à des malentendus.","Peut maintenir tout au long de sa rédaction un haut degré de correction grammaticale, y compris en mobilisant des structures complexes."],
+ f:[["Aucune production à évaluer sur ce critère."],
+  ["Reprends les bases une à une : accord sujet-verbe, -s du pluriel, temps.","Construis des phrases courtes et complètes : sujet, verbe, complément."],
+  ["Relis-toi en ciblant tes erreurs fréquentes : accords, temps, déterminants.","Évite les calques du français ; vérifie l'ordre des mots."],
+  ["Fiabilise les structures plus complexes : passif, present perfect, modaux.","Travaille les relatives et la question indirecte sans inversion."],
+  ["Langue correcte, structures courantes bien maîtrisées.","Garde un temps de relecture ciblée et ose davantage de structures complexes."],
+  ["Grande correction, y compris dans les structures complexes."]]},
+{id:"richesse",s:"Richesse",col:"--fR",t:"Richesse de la langue",o:"Écrire précis et varié",
+ d:["Peut produire un texte intelligible malgré un lexique pauvre.","Peut produire un texte dont les mots sont adaptés à l'intention de communication, en dépit d'un répertoire lexical limité.","Peut produire un texte dont l'étendue lexicale relative nécessite l'usage de périphrases et de répétitions.","Peut produire un texte dont l'étendue du lexique et des structures est suffisante pour permettre précision et variété des formulations.","Peut employer de manière pertinente un vaste répertoire lexical incluant des expressions idiomatiques, des nuances de formulation et des structures variées."],
+ f:[["Aucune production à évaluer sur ce critère."],
+  ["Apprends le lexique de base du thème et réemploie-le.","Reformule avec tes mots au lieu de recopier les documents."],
+  ["Réemploie le lexique du dossier et du cours au lieu de mots trop généraux.","Varie les verbes introducteurs (state, point out, highlight) et raccourcis les citations."],
+  ["Évite les répétitions et les périphrases : cherche le mot précis et ses collocations.","Réemploie le vocabulaire des Vocab Labs et reformule davantage."],
+  ["Lexique précis et varié, bon réemploi du vocabulaire de la synthèse.","Pour viser le C1, intègre des expressions idiomatiques et nuance tes verbes (claim, warn, imply)."],
+  ["Lexique riche, précis et idiomatique."]]}
+];
+const DP={contenu:["Peut simplement amorcer une production écrite en lien avec le sujet.","Peut traiter le sujet, même si la production est courte.","Peut traiter le sujet et produire un écrit intelligible et relativement développé, y compris en faisant référence à quelques éléments (inter)culturels.","Peut traiter le sujet et produire un écrit clair, détaillé et globalement efficace, y compris en prenant appui sur certains éléments (inter)culturels pertinents."],
+ coherence:["Peut énumérer des informations sur soi-même ou les autres.","Peut exposer une expérience ou un point de vue en utilisant des connecteurs élémentaires.","Peut rendre compte d'expériences en décrivant ses sentiments et réactions. Peut exposer et illustrer un point de vue. Peut raconter une histoire de manière cohérente.","Peut produire un récit ou une argumentation en indiquant la relation entre les faits et les idées dans un texte bien structuré."],
+ correction:["Peut produire un texte globalement compréhensible mais dont la lecture est peu aisée.","Peut produire un texte immédiatement compréhensible malgré des erreurs fréquentes.","Peut démontrer une bonne maîtrise des structures simples et courantes. Les erreurs sur les structures simples ne gênent pas la lecture.","Peut démontrer une bonne maîtrise des structures simples et courantes. Les erreurs sur les structures complexes ne donnent pas lieu à des malentendus."],
+ richesse:["Peut produire un texte intelligible malgré un lexique pauvre.","Peut produire un texte dont les mots sont adaptés à l'intention de communication, en dépit d'un répertoire lexical limité.","Peut produire un texte dont l'étendue lexicale relative nécessite l'usage de périphrases et de répétitions.","Peut produire un texte dont l'étendue du lexique et des structures est suffisante pour permettre précision et variété des formulations."]};
+const FP4={contenu:["Consigne traitée avec pertinence et bonne compréhension des enjeux.","Continue à t'appuyer sur des éléments culturels pour enrichir ton propos."],
+ coherence:["Écrit bien construit, documents croisés avec efficacité.","Continue à soigner les transitions entre tes idées."],
+ correction:["Langue correcte, structures courantes bien maîtrisées.","Ose davantage de structures complexes, en gardant une relecture ciblée."],
+ richesse:["Lexique précis et varié, bon réemploi du vocabulaire de la synthèse.","Continue à enrichir ton lexique avec des expressions idiomatiques."]};
+for(const c of CR){const dT=c.d,fT=c.f,fP=fT.map((x,i)=>i===4?FP4[c.id]:x);delete c.d;delete c.f;
+  Object.defineProperty(c,"d",{get:()=>PRE()?DP[c.id]:dT});Object.defineProperty(c,"f",{get:()=>PRE()?fP:fT});}
+/* Traduction et transposition : grilles officielles, points /10 */
+const TP=()=>PRE()?TPTSP:TPTST,TPTST=[[0],[1,2],[3,4],[5,6],[7,8],[9,10]];
+/* Première (pas de grille officielle) : B2 = niveau maximal, aligné sur la concordance de la synthèse de Première */
+const TPTSP=[[0],[1,2],[3,4,5],[6,7,8],[9,10],[10]];
+const TTD={
+trad:{id:"trad",s:"Traduction",t:"Traduction",o:"Rendre le texte en français, fidèlement et clairement",
+ d:["Peut traduire des mots et des expressions simples.","Peut utiliser une langue simple pour faire une traduction approximative. La traduction reste compréhensible malgré des erreurs.","Peut traduire de façon approximative. La traduction reste compréhensible malgré quelques imprécisions.","Peut traduire de manière claire, mais la traduction est encore trop calquée sur le texte original.","Peut traduire de manière fidèle, même si une influence du document original se fait sentir."],
+ f:[["Fais la traduction : même partielle, elle rapporte des points."],
+  ["Traduis chaque phrase en entier, sans laisser de blancs.","Comprends le sens global de la phrase avant de la rédiger en français."],
+  ["Relis ta traduction en français seul : chaque phrase doit avoir un sens.","Vérifie les temps et les faux amis à l'aide du dictionnaire unilingue."],
+  ["Gagne en précision : vérifie le sens exact des mots et des expressions.","Soigne la correction du français : orthographe, accords, ponctuation."],
+  ["Traduction claire et fidèle.","Pour viser le C1, détache-toi du mot à mot : retrouve les tournures naturelles du français."],
+  ["Traduction fidèle et fluide, qui se lit comme un texte français."]]},
+transpo:{id:"transpo",s:"Transposition",t:"Transposition",o:"Rendre compte en français du contenu du texte",
+ d:["Peut extraire quelques informations et les exprimer dans une langue simple. La transposition n'est que partiellement compréhensible ou juste.","Peut extraire les informations importantes du texte et les exprimer dans une langue simple, à l'aide d'un vocabulaire usuel. La transposition est compréhensible malgré des erreurs.","Peut transposer, dans une langue globalement appropriée, les points essentiels du texte (informations, arguments, points de vue), à l'aide d'un vocabulaire assez précis.","Peut transposer, dans une langue appropriée, l'essentiel du contenu du texte, et rendre compte des informations, des arguments ou des points de vue exprimés.","Peut transposer, dans une langue appropriée, le contenu du texte (informations, arguments, points de vue) en rendant compte de sa complexité et de ses nuances."],
+ f:[["Fais la transposition : même partielle, elle rapporte des points."],
+  ["Repère d'abord les informations principales du texte avant de rédiger.","Rédige des phrases complètes et compréhensibles."],
+  ["Rends compte aussi des arguments et des points de vue, pas seulement des faits.","Soigne le français : phrases complètes, accords, orthographe."],
+  ["Précise le vocabulaire et rends compte des nuances du texte.","Reformule avec tes mots plutôt que de traduire des passages."],
+  ["Bonne transposition de l'essentiel du texte.","Pour viser le C1, restitue la complexité et les nuances du point de vue de l'auteur."],
+  ["Transposition fine et fidèle, qui rend compte des nuances du texte."]]}};
+const TFP4={trad:["Traduction claire et fidèle.","Continue à te détacher du mot à mot pour retrouver les tournures naturelles du français."],
+ transpo:["Bonne transposition de l'essentiel du texte.","Continue à restituer les nuances du point de vue de l'auteur."]};
+for(const k in TTD){const c=TTD[k],fT=c.f,fP=fT.map((x,i)=>i===4?TFP4[k]:x);delete c.f;Object.defineProperty(c,"f",{get:()=>PRE()?fP:fT});}
+const EP=()=>S.ep||(S.ep={syn:true,tt:""});
+const TU=()=>TTD[EP().tt]||null;
+const trLv=st=>st&&st.tr&&st.tr.lv!=null?st.tr.lv:null;
+const trPts=st=>st&&st.tr&&st.tr.pts!=null?st.tr.pts:null;
+const r1=x=>Math.round(x*10)/10;
+function finalN(st){if(!st)return null;const e=EP(),u=TU();if(!e.syn&&!u)return null;
+  const s=e.syn?note(st):0;if(e.syn&&s==null)return null;const t=u?trPts(st):0;if(u&&t==null)return null;
+  if(e.syn&&u)return r1(s*0.8+t*0.4);return e.syn?s:t*2;}
+function bdLine(st){const e=EP(),u=TU(),s=note(st),t=trPts(st),parts=[];
+  if(e.syn)parts.push(`Synthèse ${s==null?"·":s}/20${u?`, soit ${s==null?"·":fmt(r1(s*0.8))}/16`:""} (${raw(st)}/${TOT()} pts)`);
+  if(u)parts.push(`${u.s} ${t==null?"·":t}/10${e.syn?`, soit ${t==null?"·":fmt(r1(t*0.4))}/4`:`, soit ${t==null?"·":t*2}/20`}`);return parts.join(" · ");}
+const epName=()=>{const e=EP(),u=TU();return e.syn&&u?"Synthèse et "+u.s.toLowerCase():e.syn?"Synthèse":u?u.s:"Évaluation";};
+const UNITS=()=>[...(EP().syn?CR:[]),...(TU()?[TU()]:[])];
+const KEY="grille-corps-synthese-v2";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt=n=>(Math.round(n*100)/100).toString().replace(".",",");
+const uid=()=>Math.random().toString(36).slice(2,10);
+let S;
+/* Texte balisé, soit blocs : {h} titre, {p:[{t,c}]} paragraphe */
+function parseModel(src){const out=[];
+  for(const blk of String(src||"").split(/\n\s*\n/)){let para=null;
+    for(const line of blk.split("\n")){const L=line.trim();if(!L)continue;
+      if(L.startsWith("## ")){out.push({h:L.slice(3).trim()});para=null;continue;}
+      const segs=[];let last=0,m;const re=/([vadlis])\{([^}]*)\}/g;
+      while((m=re.exec(L))){if(m.index>last)segs.push({t:L.slice(last,m.index),c:""});segs.push({t:m[2],c:m[1]});last=re.lastIndex;}
+      if(last<L.length)segs.push({t:L.slice(last),c:""});
+      if(para)para.p.push({t:" ",c:""},...segs);else{para={p:segs};out.push(para);}}}
+  return out;}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.students)){
+    s.students=s.students.filter(x=>!/^(exemple|EXEMPLE Élève)$/i.test(String(x.name).trim()));
+    if(!s.students.some(x=>x.id===s.cur))s.cur=s.students[0]?s.students[0].id:null;return s;}}catch(e){}
+  return{dossier:"",students:[],cur:null,model:{on:false,text:""}};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const cur=()=>S.students.find(s=>s.id===S.cur)||null;
+const has=(st,c)=>st&&st.sc[c.id]!=null;
+const nb=st=>st?CR.filter(c=>has(st,c)).length:0;
+const raw=st=>st?CR.reduce((a,c)=>a+(has(st,c)?PTS[st.sc[c.id]]:0),0):0;
+const band=r=>CV().find(x=>r>=x.a&&r<=x.b)||CV()[0];
+/* note retenue : celle choisie si elle est dans la plage, sinon automatique quand la plage n'a qu'une note */
+function note(st){if(!st||nb(st)<CR.length)return null;const b=band(raw(st));
+  if(st.note!=null&&b.n.includes(st.note))return st.note;return b.n.length===1?b.n[0]:null;}
+const n16=n=>n==null?"·":fmt(n/5*4);
+const fkey=(c,v,j)=>`${c.id}:${v}:${j}`;
+const isOff=(st,c,v,j)=>!!(st&&st.hide&&st.hide.includes(fkey(c,v,j)));
+const BANK={P:[
+"Problématique personnelle et pertinente, à la bonne échelle.",
+"Les spécificités des sources sont bien prises en compte (nature, auteur, date, point de vue).",
+"Bonne lecture des documents iconographiques : tu en dégages le message et l'ironie.",
+"Bonne lecture de l'implicite : tu dépasses le relevé des faits.",
+"Remarque personnelle pertinente qui montre une lecture critique du dossier.",
+"Les documents sont croisés au sein des paragraphes.",
+"Plan clair : chaque paragraphe a une idée directrice.",
+"Tous les aspects de la consigne sont traités.",
+"Citations courtes et bien intégrées à tes phrases.",
+"Lexique riche et précis, verbes introducteurs variés.",
+"Langue globalement correcte, y compris dans les phrases complexes.",
+"Effort de reformulation : tu écris avec tes propres mots."],
+M:[
+"Reformule la problématique avec tes mots au lieu de recopier la consigne.",
+"Croise les documents dans chaque paragraphe au lieu de les traiter un par un.",
+"Distingue un document et ce qu'il rapporte ou reproduit : une source n'adopte pas forcément le point de vue qu'elle cite.",
+"Relis attentivement les documents iconographiques : qui est représenté, comment, et ce que l'image dit sans le dire (ironie, renversement).",
+"Vérifie les faits, les dates et les chiffres avant de les utiliser.",
+"Exploite tous les documents du dossier, y compris l'image.",
+"Traite tous les aspects de la consigne.",
+"Nuance tes affirmations : un chiffre ou un exemple ne prouve pas une généralité.",
+"Reformule au lieu de recopier les phrases des documents ; si tu cites, mets des guillemets.",
+"Nomme les sources par leur nature (the article, the cartoonist, the website) plutôt que « document A ».",
+"Fais du document le sujet de ta phrase, avec un verbe précis : the article reports…, the cartoon shows…",
+"N'annonce pas tes parties dans le développement (we will see…) et supprime les titres de parties.",
+"Évite les avis personnels et le registre oral : analyse ce que montrent les documents.",
+"Gère ton temps pour traiter tout le sujet.",
+"Une idée par phrase : coupe les phrases trop longues et remplace les virgules par des points.",
+"Utilise des connecteurs logiques justes (however, whereas, as a result) et vérifie qu'ils correspondent à ta pensée.",
+"Troisième personne du singulier : n'oublie pas le -s (it shows, the document reveals).",
+"Revois le prétérit et le participe passé (became, began, were mocked, has succeeded).",
+"Pluriels irréguliers : women, men, people (et non womens, mens).",
+"Génitif : utilise 's pour exprimer l'appartenance (the country's success).",
+"Évite les gallicismes : Western (et non occidental), highlight (et non put in light), event (et non evenement).",
+"Vérifie le sens exact des mots ambitieux avant de les employer.",
+"Relis-toi pour corriger l'orthographe."]};
+const ftxt=(st,c,v,j)=>(st&&st.edit&&st.edit[fkey(c,v,j)])||c.f[v][j];
+function fbItems(st,sec){const P=[],M=[];if(!st)return{P,M};sec=sec||"syn";
+  const push=(c,v)=>c.f[v].forEach((t,j)=>(v>=4?P:M).push({t:ftxt(st,c,v,j),k:fkey(c,v,j),off:isOff(st,c,v,j),ed:!!(st.edit&&st.edit[fkey(c,v,j)])}));
+  const pre=sec==="tt"?"T":"";
+  if(sec==="tt"){const U=TU();if(U&&trLv(st)!=null)push(U,trLv(st));}
+  else for(const c of (EP().syn?CR:[])){if(has(st,c))push(c,st.sc[c.id]);}
+  (st["add"+pre+"P"]||[]).forEach((t,j)=>P.push({t,a:pre+"P",j}));(st["add"+pre+"M"]||[]).forEach((t,j)=>M.push({t,a:pre+"M",j}));return{P,M};}
+function feedback(st,sec){const x=fbItems(st,sec);return{P:x.P.filter(i=>!i.off).map(i=>i.t),M:x.M.filter(i=>!i.off).map(i=>i.t)};}
+const fbLi=i=>i.a!=null?`<li class="own"><span contenteditable="true" spellcheck="true" data-eo="${i.a}:${i.j}">${esc(i.t)}</span><button type="button" class="x" data-fa="${i.a}" data-fj="${i.j}" title="Supprimer" aria-label="Supprimer ce conseil">×</button></li>`
+  :`<li class="${i.off?"off":""}${i.ed?" edited":""}"><span contenteditable="${!i.off}" spellcheck="true" data-ek="${i.k}">${esc(i.t)}</span><button type="button" class="x" data-fk="${i.k}" title="${i.off?"Rétablir":"Retirer"}" aria-label="${i.off?"Rétablir":"Retirer"} ce conseil">${i.off?"↺":"×"}</button></li>`;
+
+function build(){
+  $("gauges").innerHTML=CR.map(c=>`<div class="g gsyn" style="color:var(${c.col})">${c.s}<span id="gt-${c.id}">·</span><div class="bar"><i id="gb-${c.id}" style="background:var(${c.col});width:0"></i></div></div>`).join("")
+    +`<div class="g" id="gTT" style="color:var(--fT)"><em id="gTTn" style="font-style:normal">Traduction</em><span id="gt-tt">·</span><div class="bar"><i id="gb-tt" style="background:var(--fT);width:0"></i></div></div>`;
+  buildTT();
+  $("conv").innerHTML=Array.from({length:21},(_,n)=>`<button type="button" data-n="${n}" aria-pressed="false" disabled>${n}</button>`).join("");
+  $("fams").innerHTML=CR.map(c=>`<section class="fam" style="--c:var(${c.col})">
+    <div class="fam-h"><div><h2>${c.t}</h2><p>${c.o}</p></div><b id="ft-${c.id}">·</b></div>
+    <div class="crit">
+      <div class="scale" role="group" aria-label="${c.t}">${LV.map((l,i)=>`<button type="button" class="lv" style="--k:var(${KC[i]})" data-c="${c.id}" data-i="${i}" aria-pressed="false" title="${i?esc(c.d[i-1]):"Non traité"}"><b>${l}</b><span>${PTS[i]} pt${PTS[i]>1?"s":""}</span></button>`).join("")}</div>
+      <div class="desc" id="d-${c.id}"></div>
+      <details class="all"><summary>Tous les descripteurs officiels</summary><ul>${c.d.map((t,i)=>`<li style="--k:var(${KC[i+1]})"><b>${LV[i+1]} (${PTS[i+1]})</b> : ${t}</li>`).join("")}</ul></details>
+    </div></section>`).join("");
+}
+function buildTT(){const U=TU();if(!U){$("ttBlock").innerHTML="";return;}
+  $("ttBlock").innerHTML=`<section class="fam" style="--c:var(--fT)">
+    <div class="fam-h"><div><h2>${U.t}</h2><p>${U.o} · points sur 10</p></div><b id="ft-tt">·</b></div>
+    <div class="crit">
+      <div class="scale" role="group" aria-label="${U.t}">${LV.map((l,i)=>`<button type="button" class="lv" style="--k:var(${KC[i]})" data-tl="${i}" aria-pressed="false" title="${i?esc(U.d[i-1]):"Non traité"}"><b>${l}</b><span>${TP()[i].join("-")} pt${i>1?"s":""}</span></button>`).join("")}</div>
+      <div class="tpts" id="tpts"></div>
+      <div class="desc" id="d-tt"></div>
+      <details class="all"><summary>Tous les descripteurs officiels</summary><ul>${U.d.slice(0,PRE()?4:5).map((t,i)=>`<li style="--k:var(${KC[i+1]})"><b>${LV[i+1]} (${TP()[i+1].join("-")})</b> : ${t}</li>`).join("")}</ul></details>
+    </div></section>`;}
+function renderTT(st){const U=TU(),e=EP();
+  $("gTT").hidden=!U;$("synbar").hidden=!e.syn;$("fams").hidden=!e.syn;document.querySelectorAll(".gsyn").forEach(g=>g.hidden=!e.syn);
+  $("gauges").style.setProperty("--gc",(e.syn?4:0)+(U?1:0)||1);
+  $("epSyn").checked=!!e.syn;$("lvP").checked=PRE();$("lvT").checked=!PRE();$("epTrad").checked=e.tt==="trad";$("epTransp").checked=e.tt==="transpo";
+  if(!U)return;const v=trLv(st),t=trPts(st);
+  $("gTTn").textContent=U.s;$("gt-tt").textContent=(t==null?"·":t)+"/10";$("gb-tt").style.width=(t==null?0:t*10)+"%";
+  $("ft-tt").textContent=v==null?"·":`${LV[v]} · ${t==null?"points à choisir":t+"/10"}`;
+  document.querySelectorAll("[data-tl]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.tl===v)));
+  $("tpts").innerHTML=v==null?"":`<span class="small">Points :</span>`+TP()[v].map(p=>`<button type="button" data-tp="${p}" aria-pressed="${t===p}">${p}</button>`).join("")+(t==null&&TP()[v].length>1?'<span class="small">choisissez</span>':"");
+  $("d-tt").innerHTML=v==null?`<div class="d ph">Choisissez un niveau, puis les points.</div>`
+    :`<div class="d" style="--k:var(${KC[v]})"><strong>Descripteur ${LV[v]}</strong>${v?U.d[v-1]:"Non traité."}</div><div class="f"><strong>Retour à l'élève</strong><ul>${U.f[v].map((x,j)=>`<li${isOff(st,U,v,j)?' style="text-decoration:line-through;opacity:.45"':""}>${esc(ftxt(st,U,v,j))}</li>`).join("")}</ul></div>`;}
+function renderBr(){const st=cur();$("optDraft").checked=!!S.draft;$("brBlock").hidden=!S.draft;
+  $("brs").innerHTML=Array.from({length:11},(_,i)=>`<button type="button" data-br="${i}" aria-pressed="${!!st&&st.br===i}">${i}</button>`).join("");}
+function render(){
+  const st=cur(),r=raw(st),b=band(r),full=nb(st)===CR.length,n=note(st),F=finalN(st),E=EP(),U=TU();
+  renderTT(st);
+  $("stu").innerHTML=S.students.map(s=>{const x=finalN(s);return`<li><button type="button" data-s="${s.id}" aria-current="${s.id===S.cur}"><span class="n">${s.ok?'<span class="ok">✓ </span>':""}${esc(s.name)}</span><span class="s">${x==null?"…":fmt(x)}</span></button></li>`;}).join("");
+  $("who").innerHTML=st?`${esc(st.name)}<small>${E.syn?nb(st)+"/4 critères":""}${E.syn&&U?" · ":""}${U?U.s+(trPts(st)==null?" à noter":" notée"):""}${st.ok?" · fiche validée ✓":""}</small>`:"Aucun élève<small>&nbsp;</small>";
+  $("note").textContent=F==null?"·":fmt(F);$("n16").textContent=E.syn&&U?(n==null?"·":fmt(r1(n*0.8)))+"/16 + "+(trPts(st)==null?"·":fmt(r1(trPts(st)*0.4)))+"/4":"";
+  $("raw").textContent=r+"/"+TOT();
+  {const E2=EP(),ch=[[PRE()?"Première":"Terminale","var(--ink)"]];if(E2.syn)ch.push(["Synthèse","var(--fC)"]);if(E2.tt)ch.push([TU().s,"var(--fT)"]);
+   ch.push([E2.syn&&E2.tt?"16 + 4 points":"Note sur 20","var(--fO)"]);
+   $("hchips").innerHTML=ch.map(([t,k])=>`<span style="--k:${k}">${t}</span>`).join("");
+   $("hlead").textContent=`${PRE()?"Grilles LLCER de fin de Première (traduction et transposition adaptées jusqu'à B2)":"Grilles officielles LLCER du cycle terminal"}. Un clic par niveau, de 0 (non traité) à ${PRE()?"B2":"C1"}, puis vous choisissez la note permise par la grille : le retour à l'élève se construit tout seul.`;}document.body.classList.toggle("prem",PRE());
+  $("plage").textContent=!st?"Ajoutez un élève.":!full?"Évaluez les 4 critères pour obtenir la plage de notes.":`${b.a}-${b.b} pts${b.l?" · "+b.l:""} · note possible : ${b.n.join(", ")}${n==null?" : cliquez la note retenue":""}`;
+  document.querySelectorAll("#conv button").forEach(x=>{const v=+x.dataset.n,ok=full&&b.n.includes(v);x.disabled=!ok;x.classList.toggle("in",ok);x.setAttribute("aria-pressed",String(n===v));});
+  for(const c of CR){const v=has(st,c)?st.sc[c.id]:null;
+    $("gt-"+c.id).textContent=(v==null?"·":PTS[v])+"/"+MX();$("ft-"+c.id).textContent=v==null?"·":`${LV[v]} · ${PTS[v]} pts`;
+    $("gb-"+c.id).style.width=(v==null?0:PTS[v]/MX()*100)+"%";
+    document.querySelectorAll(`.lv[data-c="${c.id}"]`).forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.i===v)));
+    $("d-"+c.id).innerHTML=v==null?`<div class="d ph">Choisissez un niveau : le descripteur officiel et le retour à l'élève s'affichent ici.</div>`
+      :`<div class="d" style="--k:var(${KC[v]})"><strong>Descripteur ${LV[v]}</strong>${v?c.d[v-1]:"Critère non traité."}</div><div class="f"><strong>Retour à l'élève</strong><ul>${c.f[v].map((t,j)=>`<li${isOff(st,c,v,j)?' style="text-decoration:line-through;opacity:.45"':""}>${esc(ftxt(st,c,v,j))}</li>`).join("")}</ul></div>`;}
+  const fb=feedback(st);
+  for(const[sec,pre]of[["syn",""],["tt","T"]]){const fi=fbItems(st,sec);
+    $("fb"+pre+"P").innerHTML=fi.P.length?fi.P.map(fbLi).join(""):'<li class="empty">Rien pour l\'instant.</li>';
+    $("fb"+pre+"M").innerHTML=fi.M.length?fi.M.map(fbLi).join(""):'<li class="empty">Rien pour l\'instant.</li>';}
+  $("synFb").hidden=!E.syn;$("ttFb").hidden=!U;if(U)$("ttFbName").textContent=U.s.toLowerCase();
+  const ta=$("tips");if(document.activeElement!==ta)ta.value=st?st.tips||"":"";ta.disabled=!st;
+  if(document.activeElement!==$("dossier"))$("dossier").value=S.dossier||"";
+  let sum=0,k=0;
+  $("recap").innerHTML=`<tr><th>Élève</th>${E.syn?CR.map(c=>`<th>${c.s}</th>`).join("")+`<th>Points /${TOT()}</th><th>Synthèse /20</th>`:""}${U?`<th>${U.s} /10</th>`:""}<th>Note finale /20</th></tr>`+
+    S.students.map(s=>{const x=finalN(s);if(x!=null){sum+=x;k++;}
+      return`<tr><td>${esc(s.name)}</td>${E.syn?CR.map(c=>`<td>${has(s,c)?LV[s.sc[c.id]]+" · "+PTS[s.sc[c.id]]:"·"}</td>`).join("")+`<td>${raw(s)}</td><td>${note(s)==null?"·":note(s)}</td>`:""}${U?`<td>${trLv(s)==null?"·":LV[trLv(s)]+" · "+(trPts(s)==null?"·":trPts(s))}</td>`:""}<td><b>${x==null?"·":fmt(x)}</b></td></tr>`;}).join("");
+  $("avg").textContent=k?`moyenne ${fmt(Math.round(sum/k*10)/10)}/20 · ${k} note(s) sur ${S.students.length} élève(s)`:"Cliquez pour voir les résultats et les graphiques.";
+  renderCharts();
+  renderBil();renderBr();renderModel();renderBank();renderAudio();renderHist();renderProg();
+  if(document.activeElement!==$("rename"))$("rename").value=st?st.name:"";
+  $("valid").setAttribute("aria-pressed",String(!!(st&&st.ok)));$("valid").textContent=st&&st.ok?"Fiche validée ✓ (annuler)":"Valider la fiche";
+}
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600);}
+function copy(txt,msg){const fail=()=>{$("io").value=txt;$("io").focus();$("io").select();toast("Copie bloquée : texte placé dans la zone Sauvegarde, faites Ctrl+C.");};
+  try{navigator.clipboard.writeText(txt).then(()=>toast(msg),fail);}catch(e){fail();}}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".lv"),s=e.target.closest("[data-s]"),n=e.target.closest("#conv button");
+  if(b){const st=cur();if(!st)return toast("Ajoutez d'abord un élève.");const i=+b.dataset.i;st.sc[b.dataset.c]=st.sc[b.dataset.c]===i?null:i;save();render();}
+  else if(n&&!n.disabled){const st=cur();if(!st)return;const v=+n.dataset.n;st.note=st.note===v?null:v;save();render();}
+  else if(s){S.cur=s.dataset.s;disarm();save();render();}
+});
+function addNames(txt){const ns=txt.split(/\n|;/).map(x=>x.trim()).filter(Boolean);if(!ns.length)return;let last;
+  for(const n of ns){last={id:uid(),name:n,tips:"",sc:{},note:null};S.students.push(last);}S.cur=last.id;$("newName").value="";save();render();toast(ns.length+" élève(s) ajouté(s).");}
+$("add").onclick=()=>addNames($("newName").value);
+$("newName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addNames(e.target.value);}});
+$("newName").addEventListener("paste",e=>{const t=e.clipboardData?e.clipboardData.getData("text"):"";if(t.includes("\n")){e.preventDefault();addNames(t);}});
+$("tips").addEventListener("input",e=>{const st=cur();if(st){st.tips=e.target.value;save();}});
+$("dossier").addEventListener("input",e=>{S.dossier=e.target.value;save();});
+$("reset").onclick=()=>{const st=cur();if(!st)return;st.sc={};st.note=null;st.br=null;st.tr=null;st.tips="";st.hide=[];st.addP=[];st.addM=[];st.addTP=[];st.addTM=[];st.edit={};st.ok=false;save();render();toast("Grille remise à zéro.");};
+const del=$("del");let armed=false;
+function disarm(){armed=false;del.classList.remove("armed");del.textContent="Supprimer";}
+del.onclick=()=>{const st=cur();if(!st)return;if(!armed){armed=true;del.classList.add("armed");del.textContent="Confirmer";return;}
+  S.students=S.students.filter(x=>x.id!==st.id);delete AUD[st.id];ADB.del(st.id);S.cur=S.students[0]?S.students[0].id:null;disarm();save();render();toast("Élève supprimé.");};
+$("copyFb").onclick=()=>{const st=cur();if(!st)return;const n=finalN(st),fs=feedback(st,"syn"),ft=feedback(st,"tt"),fb={P:[...(EP().syn?fs.P:[]),...(TU()?ft.P:[])],M:[...(EP().syn?fs.M:[]),...(TU()?ft.M:[])]};
+  copy([`${st.name} : ${n==null?"note à compléter":fmt(n)+"/20"}`,bdLine(st),UNITS().map(c=>`${c.t} : ${c===TU()?(trLv(st)==null?"·":LV[trLv(st)]):(has(st,c)?LV[st.sc[c.id]]:"·")}`).join(" · "),
+   fb.P.length?"Points forts :\n"+fb.P.map(t=>"+ "+t).join("\n"):"",fb.M.length?"Pour progresser :\n"+fb.M.map(t=>"> "+t).join("\n"):"",st.tips?"Conseils additionnels :\n"+st.tips:""].filter(Boolean).join("\n\n"),"Retour copié.");};
+$("exp").onclick=()=>copy(JSON.stringify(S),"Sauvegarde copiée.");
+$("imp").onclick=()=>{try{const s=JSON.parse($("io").value);if(!Array.isArray(s.students))throw 0;S=s;save();render();toast("Sauvegarde restaurée.");}catch(e){toast("Sauvegarde illisible.");}};
+$("prop").onclick=()=>{let arr;try{arr=JSON.parse($("io").value);if(!Array.isArray(arr))arr=[arr];}catch(e){return toast("JSON illisible.");}
+  const nk=x=>String(x).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s+/g," ").trim();
+  let k=0,last=null;const skip=[];for(const p of arr){if(!p||!p.nom)continue;let st=S.students.find(s=>nk(s.name)===nk(p.nom));
+    if(st&&st.ok){skip.push(st.name);continue;}
+    if(!st){st={id:uid(),name:String(p.nom).trim(),tips:"",sc:{},note:null};S.students.push(st);}
+    for(const c of CR){const v=p.niveaux&&p.niveaux[c.id];if(v==null)continue;let i=LV.indexOf(String(v).toUpperCase());if(PRE()&&i>4)i=4;if(i>=0)st.sc[c.id]=i;}last=st;
+    if(p.note!=null&&!isNaN(+p.note))st.note=+p.note;{const T=p.traduction||p.transposition||p.trad||p.transpo;if(T&&typeof T==="object"){let li=LV.indexOf(String(T.niveau||"").toUpperCase());if(PRE()&&li>4)li=4;if(li>=0){const pt=+T.points;st.tr={lv:li,pts:TP()[li].includes(pt)?pt:(TP()[li].length===1?TP()[li][0]:null)};}}}
+    if(p.conseils)st.tips=String(p.conseils);if(p.brouillon!=null&&!isNaN(+p.brouillon))st.br=Math.max(0,Math.min(10,Math.round(+p.brouillon)));k++;}
+  if(last){S.cur=last.id;$("io").value="";}save();render();if(last)window.scrollTo({top:0,behavior:"smooth"});
+  toast(skip.length?`Fiche validée non modifiée : ${skip.join(", ")}. Annulez la validation pour réimporter.`:k===1&&last?`${last.name} : proposition importée, choisissez la note.`:k+" proposition(s) importée(s) : relisez et ajustez.");};
+/* Bilans PDF (jsPDF) et ZIP de fichiers séparés (JSZip) */
+const RGB={contenu:[106,61,240],coherence:[8,134,127],correction:[217,72,59],richesse:[201,133,0]};
+const LRGB=[[154,151,171],[210,63,63],[229,122,22],[201,164,0],[43,116,212],[29,154,94]];
+const ptitle=st=>[st.name.trim(),epName(),(S.dossier||"").trim()].filter(Boolean).join(" · ");
+const fname=st=>ptitle(st).replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_|_$/g,"")+".pdf";
+function pdfFor(st){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),W=210,M=14,CW=W-2*M,n=finalN(st),fb=feedback(st),r=raw(st),E=EP(),U=TU();let y;
+  const INK=[27,24,48],GREY=[98,94,122],VIO=[106,61,240];
+  const tint=(c,a)=>c.map(v=>Math.round(255-(255-v)*a));
+  const need=h=>{if(y+h>285){doc.addPage();y=16;}};
+  const para=(t,size,col,x,w,lh,style)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);doc.setTextColor(...col);const L=doc.splitTextToSize(t,w);need(L.length*lh);doc.text(L,x,y+lh*0.75);y+=L.length*lh;};
+  /* Bandeau : titre et note dans une pastille */
+  doc.setFont("helvetica","bold");doc.setFontSize(17);const TL=doc.splitTextToSize(ptitle(st),CW-68).slice(0,3),HH=Math.max(34,14+TL.length*7.2);
+  doc.setFillColor(...VIO);doc.rect(0,0,W,HH,"F");
+  /* pictogramme : trois documents qui convergent vers une synthèse */
+  doc.setFillColor(255,255,255);doc.roundedRect(M,7,15,15,3,3,"F");
+  doc.setFillColor(...tint(VIO,0.35));[9.2,12.8,16.4].forEach(yy=>doc.roundedRect(M+2,yy-1.2,3.6,2.4,0.6,0.6,"F"));
+  doc.setFillColor(...VIO);doc.roundedRect(M+8.2,9.5,5,10,1,1,"F");doc.setFillColor(201,133,0);doc.circle(M+12.6,19.2,1.6,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(255,255,255);doc.text(TL,M+20,14);
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.text(bdLine(st),M+20,HH-6,{maxWidth:CW-60});
+  const cx=W-M-16,cy=HH/2;doc.setFillColor(255,255,255);doc.circle(cx,cy,13.5,"F");
+  doc.setTextColor(...VIO);doc.setFont("helvetica","bold");doc.setFontSize(String(fmt(n)).length>3?17:22);doc.text(fmt(n),cx,cy+1.5,{align:"center"});
+  doc.setFontSize(8.5);doc.setTextColor(...GREY);doc.text("/20",cx,cy+6.5,{align:"center"});
+  y=HH+9;
+  if(S.audio&&AUD[st.id]){const A=AUD[st.id];doc.setFillColor(...tint(VIO,0.1));doc.roundedRect(M,y-4,CW,13,3,3,"F");
+    doc.setFillColor(...VIO);doc.circle(M+7,y+2.5,4,"F");doc.setFillColor(255,255,255);doc.triangle(M+5.8,y+0.4,M+5.8,y+4.6,M+9.2,y+2.5,"F");
+    doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...VIO);doc.text(`Commentaire audio de ton professeur (${fmtT(A.dur)})`,M+14,y+1.2);
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...GREY);doc.text("Ouvre la page jointe à ce bilan pour l'écouter : "+aname(st),M+14,y+5.6,{maxWidth:CW-18});y+=16;}
+  if(S.draft&&st.br!=null){doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text("Ton brouillon",M,y);
+    doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);doc.text("note indicative, hors note finale",M+28,y);
+    for(let i=0;i<10;i++){doc.setFillColor(...(i<st.br?VIO:tint(VIO,0.12)));doc.roundedRect(M+i*9.5,y+3,8.5,5,1.2,1.2,"F");}
+    doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...VIO);doc.text(st.br+"/10",M+97,y+7.3);y+=16;}
+  if(E.syn){
+  if(U){need(14);doc.setFillColor(...VIO);doc.roundedRect(M,y-4,CW,9,2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text(`Synthèse · ${note(st)}/20, soit ${fmt(r1(note(st)*0.8))}/16`,M+4,y+2.3);y+=11;}
+  /* Jauge des points score sur le tableau de conversion */
+  doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text("Où tu te situes",M,y);y+=7;
+  const GC=[[154,151,171],[210,63,63],[229,122,22],[229,122,22],[201,164,0],[120,140,90],[43,116,212],[29,154,94]],px=p=>M+p/TOT()*CW,CONV=CV(),cur=CONV.indexOf(band(r));
+  CONV.forEach((b,i)=>{const x1=px(b.a),x2=px(i<CONV.length-1?CONV[i+1].a:TOT());doc.setFillColor(...(i===cur?GC[i]:tint(GC[i],0.22)));doc.rect(x1,y,x2-x1-0.6,7,"F");
+    doc.setFont("helvetica",i===cur?"bold":"normal");doc.setFontSize(7.5);doc.setTextColor(...(i===cur?[255,255,255]:GC[i]));
+    if(x2-x1>9)doc.text(b.n.length>1?b.n[0]+"-"+b.n[b.n.length-1]:String(b.n[0]),(x1+x2)/2,y+4.8,{align:"center"});
+    doc.setTextColor(...GREY);doc.setFont("helvetica","normal");doc.setFontSize(6.5);if(x2-x1>14&&b.l)doc.text(b.l,(x1+x2)/2,y+11,{align:"center"});});
+  const mx=px(Math.min(r,TOT()-0.5));doc.setFillColor(...INK);doc.triangle(mx-2,y-3.2,mx+2,y-3.2,mx,y-0.4,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(...INK);doc.text("toi : "+r+" pts",Math.min(Math.max(mx,M+8),W-M-8),y-4.2,{align:"center"});
+  doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(...GREY);doc.text("notes sur 20 selon les points score (grille officielle)",W-M,y+15,{align:"right"});
+  y+=21;
+  }
+  /* Critères : échelle de niveaux colorée */
+  const drawUnit=(c,v,col,ptsTxt)=>{need(36);const y0=y;
+    doc.setFillColor(...tint(col,0.08));doc.roundedRect(M,y,CW,10,2,2,"F");
+    doc.setFont("helvetica","bold");doc.setFontSize(11.5);doc.setTextColor(...col);doc.text(c.t,M+4,y+6.6);
+    doc.setFontSize(10);doc.text(ptsTxt,W-M-4,y+6.6,{align:"right"});
+    y+=14;const pw=19,pg=2,sx=M+4;
+    LV.slice(0,PRE()?5:6).forEach((l,i)=>{const x=sx+i*(pw+pg),on=i>0&&i<=v,me=i===v,lc=LRGB[i];
+      doc.setFillColor(...(on||me?lc:tint(lc,0.15)));doc.roundedRect(x,y,pw,7,1.6,1.6,"F");
+      if(me){doc.setDrawColor(...INK);doc.setLineWidth(0.7);doc.roundedRect(x-0.6,y-0.6,pw+1.2,8.2,2,2,"S");
+        doc.setFillColor(...INK);doc.triangle(x+pw/2-1.8,y-3.4,x+pw/2+1.8,y-3.4,x+pw/2,y-1,"F");}
+      doc.setFont("helvetica",on||me?"bold":"normal");doc.setFontSize(9);doc.setTextColor(...(on||me?[255,255,255]:lc));doc.text(l,x+pw/2,y+4.9,{align:"center"});
+      if(i===4&&v<4){doc.setFont("helvetica","normal");doc.setFontSize(6.5);doc.setTextColor(...GREY);doc.text("objectif",x+pw/2,y+10.5,{align:"center"});}});
+    const tx=sx+6*(pw+pg)+3;doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...LRGB[v]);
+    doc.text(v===0?"Non traité":"Niveau "+LV[v],tx,y+3.2);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);
+    doc.text(v>=4?"Objectif atteint":v===0?"À rédiger":`Prochaine étape : ${LV[v+1]}`,tx,y+7);
+    y+=13;para(v?c.d[v-1]:"Critère non traité.",8.5,GREY,M+4,CW-8,3.8,"italic");
+    y+=1.5;c.f[v].forEach((t,j)=>{if(!isOff(st,c,v,j))para("› "+ftxt(st,c,v,j),9.5,INK,M+4,CW-8,4.4);});
+    doc.setDrawColor(...col);doc.setLineWidth(1.2);doc.line(M+0.6,y0+10,M+0.6,y);y+=6;};
+  const colW=(CW-6)/2,box=(title,list,col,x)=>{doc.setFont("helvetica","normal");doc.setFontSize(9.5);
+    const L=list.flatMap(t=>doc.splitTextToSize("• "+t,colW-8));return{title,L,col,x,h:12+L.length*4.4};};
+  const drawBoxes=(f,what)=>{const A=box("Tes points forts · "+what,f.P.length?f.P:["Continue tes efforts : tes points forts apparaîtront ici."],[29,154,94],M),B=box("Pour progresser · "+what,f.M.length?f.M:["Rien à signaler : vise la finesse et la nuance."],[217,72,59],M+colW+6);
+    const bh=Math.max(A.h,B.h);need(bh+4);
+    for(const b of [A,B]){doc.setFillColor(...tint(b.col,0.1));doc.roundedRect(b.x,y,colW,bh,3,3,"F");doc.setFillColor(...b.col);doc.roundedRect(b.x,y,colW,2.2,1,1,"F");
+      doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...b.col);doc.text(b.title,b.x+4,y+8);
+      doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text(b.L,b.x+4,y+13.5);}
+    y+=bh+8;};
+  const secTitle=(t,col)=>{need(14);doc.setFillColor(...col);doc.roundedRect(M,y,CW,9,2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text(t,M+4,y+6.3);y+=13;};
+  if(E.syn){for(const c of CR)drawUnit(c,st.sc[c.id],RGB[c.id],`${PTS[st.sc[c.id]]}/${MX()} pts`);drawBoxes(feedback(st,"syn"),"synthèse");}
+  if(U&&trLv(st)!=null){secTitle(`${U.s} · ${trPts(st)}/10${E.syn?", soit "+fmt(r1(trPts(st)*0.4))+"/4":""}`,[194,24,122]);
+    drawUnit(U,trLv(st),[194,24,122],`${trPts(st)}/10 pts`);drawBoxes(feedback(st,"tt"),U.s.toLowerCase());}
+  if(st.tips){doc.setFont("helvetica","normal");doc.setFontSize(10);const L=doc.splitTextToSize(st.tips,CW-10),h=12+L.length*4.6;need(h);
+    doc.setFillColor(...tint(VIO,0.1));doc.roundedRect(M,y,CW,h,3,3,"F");doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...VIO);doc.text("Conseils additionnels",M+5,y+8);
+    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...INK);doc.text(L,M+5,y+13.5);}
+  if(S.model&&S.model.on&&String(S.model.text||"").trim()){const blocks=parseModel(S.model.text);
+    const TC={v:[198,47,47],a:[36,103,196],d:[23,138,82],l:[168,106,0],s:[8,118,122],i:[106,61,240]},TN={v:"strong verbs",a:"adjectives",d:"adverbs",l:"linking words",s:"citing a source",i:"implicit meaning"};
+    doc.addPage();doc.setFillColor(...VIO);doc.rect(0,0,W,24,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("A proposed answer",M,11);
+    doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.text(doc.splitTextToSize((S.dossier?S.dossier+" · ":"")+"one possible answer among others: there is no single model answer at the bac",CW)[0],M,18);
+    y=32;let lx=M;doc.setFontSize(8.5);
+    for(const k of ["v","a","d","l","s","i"]){doc.setFont("helvetica","bold");const w=doc.getTextWidth(TN[k])+6;doc.setFillColor(...tint(TC[k],0.16));doc.roundedRect(lx,y-4,w,6,3,3,"F");doc.setTextColor(...TC[k]);doc.text(TN[k],lx+3,y);lx+=w+3;}
+    y+=9;const FS=10.5,LH=5.6;
+    for(const b of blocks){
+      if(b.h){need(14);y+=2;doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...VIO);
+        const L=doc.splitTextToSize(b.h,CW);doc.text(L,M,y+4);y+=L.length*5.6+2.5;continue;}
+      const toks=[];for(const s of b.p){const re=/(\S+)(\s*)/g;let m;if(/^\s/.test(s.t)&&toks.length)toks[toks.length-1].sp=true;
+        while((m=re.exec(s.t)))toks.push({w:m[1],c:s.c,sp:m[2].length>0});}
+      let x=M;need(LH+1);doc.setFontSize(FS);
+      toks.forEach((t,i)=>{doc.setFont("helvetica",t.c==="i"?"italic":t.c?"bold":"normal");const w=doc.getTextWidth(t.w),sw=doc.getTextWidth(" ");
+        if(x+w>M+CW+0.1){x=M;y+=LH;need(LH);}
+        if(t.c){const nx=toks[i+1],join=t.sp&&nx&&nx.c===t.c&&x+w+sw+doc.getTextWidth(nx.w)<=M+CW;
+          doc.setFillColor(...tint(TC[t.c],0.17));doc.rect(x-0.6,y-0.3,w+(join?sw:0)+1.2,5.1,"F");doc.setTextColor(...TC[t.c]);}
+        else doc.setTextColor(...INK);
+        doc.text(t.w,x,y+3.6);x+=w+(t.sp?sw:0);});
+      y+=LH+3.5;}
+  }
+  for(let pg=1,np=doc.getNumberOfPages();pg<=np;pg++){doc.setPage(pg);doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(160,157,176);doc.text("Made by MissD - Co-créé avec IA générative - RGPD",W/2,292,{align:"center"});}
+  return doc;}
+let DLS=null;try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{DLS=d;}).catch(()=>{});}catch(e){}
+function dl(blob,name){
+  if(DLS){DLS.save({filename:name,data:blob}).then(()=>toast("Fichier enregistré.")).catch(e=>{if(!e||e.code!=="declined")toast("Téléchargement impossible dans cet affichage.");});return;}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+const libsOk=()=>{if(window.jspdf&&window.JSZip)return true;toast("Bibliothèques PDF non chargées : vérifiez la connexion.");return false;};
+function renderModel(){if(!S.model)S.model={on:false,text:""};$("optModel").checked=!!S.model.on;$("modelBlock").hidden=!S.model.on;
+  if(S.model.on&&!String(S.model.text||"").trim())$("medit").open=true;
+  if(document.activeElement!==$("mraw"))$("mraw").value=S.model.text;
+  $("mtext").innerHTML=parseModel(S.model.text).map(b=>b.h?`<h3>${esc(b.h)}</h3>`:`<p>${b.p.map(s=>s.c?`<mark class="tg-${s.c}">${esc(s.t)}</mark>`:esc(s.t)).join("")}</p>`).join("")||'<p class="small">Aucun texte pour l\'instant : collez le texte balisé ci-dessous.</p>';}
+const doneList=()=>S.students.filter(s=>finalN(s)!=null);
+function renderBil(){const L=doneList();
+  $("bilCount").textContent=`· ${L.length}/${S.students.length} terminé(s)`;$("zipAll").disabled=!L.length;
+  $("bil").innerHTML=L.length?L.map(s=>`<li><div class="top"><span class="nm">${esc(s.name)}</span><span class="nt">${fmt(finalN(s))}/20</span></div>
+    <div class="lvs">${EP().syn?CR.map(c=>`<span style="background:var(${KC[s.sc[c.id]]})" title="${c.t}">${LV[s.sc[c.id]]}</span>`).join(""):""}${TU()?`<span style="background:var(--fT)" title="${TU().s}">${TU().s.slice(0,5)}. ${LV[trLv(s)]}</span>`:""}</div>
+    <div class="row" style="margin-top:0"><button class="btn" data-pdf="${s.id}">Télécharger le PDF</button>${S.audio&&AUD[s.id]?`<button class="btn" data-aud="${s.id}">Audio</button>`:""}</div>${S.audio&&AUD[s.id]?'<span class="hp">commentaire audio joint</span>':""}</li>`).join(""):'<li class="empty" style="border:0;background:none">Aucun bilan terminé pour l\'instant.</li>';}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pdf]");if(!b||!libsOk())return;const st=S.students.find(s=>s.id===b.dataset.pdf);
+  if(st){try{dl(pdfFor(st).output("blob"),fname(st));}catch(err){toast("Téléchargement bloqué ici : ouvrez la page dans le navigateur.");}}});
+$("zipAll").onclick=async()=>{const L=doneList();if(!L.length||!libsOk())return;
+  try{const z=new JSZip();for(const s of L){z.file(fname(s),pdfFor(s).output("arraybuffer"));if(S.audio&&AUD[s.id])z.file(aname(s),await audioPage(s));}
+    const blob=await z.generateAsync({type:"blob"});dl(blob,"bilans_corps-synthese"+(S.dossier?"_"+S.dossier.replace(/[^\p{L}\p{N}]+/gu,"_"):"")+".zip");toast(L.length+" bilan(s) dans le ZIP.");}
+  catch(err){toast("Téléchargement bloqué ici : ouvrez la page dans le navigateur.");}};
+$("optDraft").addEventListener("change",e=>{S.draft=e.target.checked;save();render();});
+$("brs").addEventListener("click",e=>{const b=e.target.closest("[data-br]");if(!b)return;const st=cur();if(!st)return toast("Ajoutez d'abord un élève.");
+  const v=+b.dataset.br;st.br=st.br===v?null:v;save();render();});
+$("optModel").addEventListener("change",e=>{S.model.on=e.target.checked;save();});
+$("mreset").onclick=()=>{S.model.text="";save();renderModel();toast("Texte vidé.");};
+$("mask").onclick=()=>copy(`Pour Notation Synthèse, rédige une proposition de correction (pas un corrigé type) en anglais britannique, niveau B2-C1, environ 500 mots, pour le sujet joint${S.dossier?" (« "+S.dossier+" »)":""}.
+Contenu : la problématique, puis le développement en 2 ou 3 parties, avec l'implicite intégré après les faits et une manière variée de citer les sources.
+Format, à respecter exactement :
+## Problématique
+(la problématique)
+
+## I. (titre de la partie)
+(paragraphe)
+
+Balises de couleur, sans balise imbriquée : v{verbe fort} a{adjectif} d{adverbe} l{mot de liaison} s{formule qui cite une source} i{phrase d'implicite entière}.`,"Demande copiée : collez-la dans le chat avec le sujet.");
+$("mraw").addEventListener("input",e=>{S.model.text=e.target.value;save();renderModel();});
+document.addEventListener("click",e=>{const st=cur();if(!st)return;
+  const k=e.target.closest("[data-fk]"),a=e.target.closest("[data-fa]"),ad=e.target.closest("[data-add]");
+  if(k){st.hide=st.hide||[];const i=st.hide.indexOf(k.dataset.fk);if(i>=0)st.hide.splice(i,1);else st.hide.push(k.dataset.fk);save();render();}
+  else if(a){const arr=st["add"+a.dataset.fa];if(arr){arr.splice(+a.dataset.fj,1);save();render();}}
+  else if(ad){addFb(ad.dataset.add);}});
+function addFb(w){const st=cur();if(!st)return toast("Ajoutez d'abord un élève.");const inp=$("add"+w),t=inp.value.trim();if(!t)return;
+  (st["add"+w]=st["add"+w]||[]).push(t);inp.value="";save();render();}
+["P","M","TP","TM"].forEach(w=>$("add"+w).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addFb(w);}}));
+const BANKT={trad:{P:[
+"Le sens du texte est bien compris et restitué.",
+"Traduction fidèle : rien n'est omis ni ajouté.",
+"Les temps et les modes sont bien rendus.",
+"Tu évites le mot à mot : les tournures sont naturelles en français.",
+"Vocabulaire précis, choisi en fonction du contexte.",
+"Les faux amis sont bien évités.",
+"Les expressions idiomatiques sont rendues par un équivalent français.",
+"Le français est correct : orthographe, accords et ponctuation soignés.",
+"Le ton et les nuances du texte sont respectés."],
+M:[
+"Ne laisse aucun blanc : propose toujours une traduction, même approximative.",
+"Comprends le sens de toute la phrase avant de traduire, au lieu d'avancer mot à mot.",
+"Relis ta traduction en français seul : chaque phrase doit avoir un sens.",
+"Méfie-toi des faux amis : vérifie le sens dans le dictionnaire unilingue.",
+"Vérifie la traduction des temps (present perfect, prétérit, modaux) et la concordance en français.",
+"Reste fidèle au texte : n'ajoute ni ne supprime d'information.",
+"Détache-toi du calque : réorganise la phrase pour qu'elle sonne français.",
+"Traduis les expressions idiomatiques par leur équivalent, pas mot à mot.",
+"Respecte le registre du texte (familier, neutre, soutenu).",
+"Soigne l'orthographe, les accords et la ponctuation en français.",
+"Garde du temps pour relire ta traduction."]},
+transpo:{P:[
+"Les informations essentielles du texte sont bien repérées.",
+"Les arguments et les points de vue sont bien restitués.",
+"Tu rends compte des nuances et de l'intention de l'auteur.",
+"Reformulation personnelle : tu ne traduis pas mot à mot.",
+"Transposition organisée et cohérente, avec des liens logiques.",
+"Le français est correct et le vocabulaire précis.",
+"La longueur demandée est respectée."],
+M:[
+"Repère d'abord les idées principales avant de rédiger : ne te perds pas dans les détails.",
+"Rends compte des arguments et des points de vue, pas seulement des faits.",
+"Ne traduis pas le texte phrase par phrase : reformule et condense.",
+"Organise ta transposition avec des liens logiques (d'abord, cependant, ainsi).",
+"Précise qui parle et quel est son point de vue.",
+"Restitue les nuances : ton, implicite, intention de l'auteur.",
+"N'ajoute ni opinion personnelle ni information absente du texte.",
+"Respecte la longueur demandée.",
+"Soigne l'orthographe, les accords et la ponctuation en français.",
+"Vérifie le sens des mots difficiles dans le dictionnaire unilingue."]}};
+const bankFor=w=>w[0]==="T"?((BANKT[EP().tt]||{P:[],M:[]})[w.slice(1)]||[]):BANK[w];
+function renderBank(){const st=cur();for(const w of ["P","M","TP","TM"]){const have=st?(st["add"+w]||[]):[];
+  $("bank"+w).innerHTML=bankFor(w).map((t,i)=>`<button type="button" class="chip" data-bk="${w}:${i}" aria-pressed="${have.includes(t)}">${esc(t)}</button>`).join("");}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;const st=cur();if(!st)return toast("Ajoutez d'abord un élève.");
+  const[w,i]=b.dataset.bk.split(":"),t=bankFor(w)[+i],arr=(st["add"+w]=st["add"+w]||[]),j=arr.indexOf(t);if(j>=0)arr.splice(j,1);else arr.push(t);save();render();});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".fb [contenteditable]")){e.preventDefault();e.target.blur();}});
+document.addEventListener("focusout",e=>{const el=e.target;if(!el.dataset)return;const st=cur();if(!st)return;const t=el.textContent.replace(/\s+/g," ").trim();
+  if(el.dataset.ek){st.edit=st.edit||{};const k=el.dataset.ek,[cid,v,j]=k.split(":"),c=[...CR,TTD.trad,TTD.transpo].find(x=>x.id===cid),orig=c?c.f[+v][+j]:"";
+    const before=st.edit[k]||"";if(!t||t===orig)delete st.edit[k];else st.edit[k]=t;if((st.edit[k]||"")!==before){save();render();}}
+  else if(el.dataset.eo){const[w,j]=el.dataset.eo.split(":"),arr=st["add"+w]||[];if(arr[+j]===t)return;if(!t)arr.splice(+j,1);else arr[+j]=t;save();render();}});
+function doRename(){const st=cur();if(!st)return;const n=$("rename").value.trim();if(!n||n===st.name)return;st.name=n;save();render();toast("Prénom modifié.");}
+$("renBtn").onclick=doRename;$("rename").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doRename();}});
+$("valid").onclick=()=>{const st=cur();if(!st)return;st.ok=!st.ok;save();render();
+  toast(st.ok?(finalN(st)==null?`${st.name} : fiche validée (note à compléter).`:`${st.name} : fiche validée.`):"Validation annulée.");};
+/* Commentaire audio : micro du navigateur, stockage IndexedDB, fichier compressé joint au bilan */
+const AUD={};let REC=null,aURL=null;
+const fmtT=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+const aext=m=>/mp4|aac|m4a/.test(m)?"m4a":/ogg/.test(m)?"ogg":"webm";
+const aname=st=>fname(st).replace(/\.pdf$/,"")+"_audio.html";
+const rawname=st=>fname(st).replace(/\.pdf$/,"")+"_audio."+aext((AUD[st.id]||{}).mime||"");
+const ADB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);try{const r=indexedDB.open("notation-synthese-audio",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("a");r.onsuccess=()=>{this.db=r.result;res(this.db);};r.onerror=()=>rej(r.error);}catch(e){rej(e);}});},
+  async put(k,v){try{const db=await this.open();await new Promise(r=>{const t=db.transaction("a","readwrite");t.objectStore("a").put(v,k);t.oncomplete=r;t.onerror=r;});}catch(e){}},
+  async del(k){try{const db=await this.open();await new Promise(r=>{const t=db.transaction("a","readwrite");t.objectStore("a").delete(k);t.oncomplete=r;t.onerror=r;});}catch(e){}},
+  async all(){try{const db=await this.open();return await new Promise(r=>{const o={},c=db.transaction("a").objectStore("a").openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue();}else r(o);};c.onerror=()=>r(o);});}catch(e){return {};}}};
+function renderAudio(){const st=cur();$("optAudio").checked=!!S.audio;$("audBlock").hidden=!S.audio;if(!S.audio)return;
+  const recHere=REC&&st&&REC.id===st.id;
+  $("aRec").classList.toggle("rec",!!(recHere&&REC.mr.state==="recording"));
+  $("aRec").innerHTML='<span class="rdot"></span> '+(recHere?(REC.mr.state==="paused"?"Reprendre":"Enregistrement…"):(st&&AUD[st.id]?"Réenregistrer":"Enregistrer"));
+  $("aRec").disabled=!st||(recHere&&REC.mr.state==="recording")||(REC&&!recHere);
+  $("aPause").disabled=!recHere||REC.mr.state!=="recording";$("aStop").disabled=!recHere;
+  if(!REC)$("aTime").textContent=st&&AUD[st.id]?fmtT(AUD[st.id].dur):"0:00";
+  if(aURL){URL.revokeObjectURL(aURL);aURL=null;}
+  if(st&&AUD[st.id]&&!recHere){aURL=URL.createObjectURL(AUD[st.id].blob);
+    $("aOut").innerHTML=`<audio controls preload="metadata" src="${aURL}"></audio><div class="row"><button class="btn warn" id="aDel">Supprimer l'audio</button></div>`;}
+  else $("aOut").innerHTML="";}
+function recElapsed(){return REC?REC.acc+(REC.mr.state==="recording"?(Date.now()-REC.t0)/1000:0):0;}
+async function recStart(){const st=cur();if(!st)return toast("Ajoutez d'abord un élève.");
+  if(REC&&REC.id===st.id&&REC.mr.state==="paused"){REC.mr.resume();REC.t0=Date.now();renderAudio();return;}
+  if(REC)return;
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}
+  catch(e){$("aMsg").textContent="Micro indisponible : le navigateur a refusé l'accès. Le micro fonctionne sur la page hébergée en https (GitHub Pages) et dans Firefox en fichier local ; Chrome le bloque en fichier local et l'aperçu des artefacts le bloque toujours.";return;}
+  const types=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"];const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+  let mr;try{mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});}catch(e){stream.getTracks().forEach(t=>t.stop());$("aMsg").textContent="Enregistrement audio non pris en charge par ce navigateur.";return;}
+  REC={mr,stream,chunks:[],t0:Date.now(),acc:0,id:st.id};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data);};
+  mr.onstop=async()=>{const r=REC;REC=null;clearInterval(r.timer);r.stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(r.chunks,{type:r.mr.mimeType||mime||"audio/webm"});
+    if(blob.size){const v={blob,dur:r.acc,mime:blob.type};AUD[r.id]=v;await ADB.put(r.id,v);
+      const s=S.students.find(x=>x.id===r.id);toast(`Audio enregistré pour ${s?s.name:"l'élève"} (${fmtT(r.acc)}, ${Math.max(1,Math.round(blob.size/1024))} Ko).`);}
+    render();};
+  REC.timer=setInterval(()=>{if(REC)$("aTime").textContent=fmtT(recElapsed());},250);
+  mr.start(1000);$("aMsg").textContent="Enregistrement en cours. Changer d'élève termine l'enregistrement.";renderAudio();}
+$("aRec").onclick=recStart;
+$("aPause").onclick=()=>{if(REC&&REC.mr.state==="recording"){REC.acc+=(Date.now()-REC.t0)/1000;REC.mr.pause();renderAudio();}};
+$("aStop").onclick=()=>{if(!REC)return;if(REC.mr.state==="recording")REC.acc+=(Date.now()-REC.t0)/1000;REC.mr.stop();};
+document.addEventListener("click",e=>{if(e.target.closest("#aDel")){const st=cur();if(!st||!AUD[st.id])return;delete AUD[st.id];ADB.del(st.id);render();toast("Audio supprimé.");}
+  const b=e.target.closest("[data-aud]");if(b){const s=S.students.find(x=>x.id===b.dataset.aud);if(s&&AUD[s.id])audioPage(s).then(b=>dl(b,aname(s))).catch(()=>toast("Téléchargement impossible."));try{}catch(err){toast("Téléchargement bloqué ici : ouvrez la page dans le navigateur.");}}
+  if(REC&&e.target.closest("[data-s]")&&e.target.closest("[data-s]").dataset.s!==REC.id){if(REC.mr.state==="recording")REC.acc+=(Date.now()-REC.t0)/1000;REC.mr.stop();}},true);
+$("optAudio").addEventListener("change",e=>{S.audio=e.target.checked;save();render();});
+ADB.all().then(o=>{Object.assign(AUD,o);render();});
+/* Page d'écoute décorée : l'audio compressé est intégré dans une petite page HTML autonome */
+function b64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob);});}
+async function audioPage(st){const A=AUD[st.id];const src=await b64(A.blob);const n=finalN(st);
+  const H=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const bars=Array.from({length:40},(_,i)=>Math.round(22+38*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))+12*((i*7)%5)/5));
+  const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${H(st.name)} · commentaire audio</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1b1830;background:#f4f1ff;overflow-x:hidden}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.card{position:relative;z-index:1;width:min(460px,100%);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:30px;box-shadow:0 24px 70px rgba(70,40,160,.22);padding:30px 26px 26px;text-align:center}
+.tag{display:inline-block;background:#6a3df0;color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:14px 0 6px}
+.sub{color:#625e7a;font-size:15px;margin:0}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chips span{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:#fff}
+.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:80px;margin:22px 0 10px;cursor:pointer}
+.wave i{display:block;width:6px;border-radius:4px;background:#e2dcfb;transition:background .2s}
+.wave i.on{background:linear-gradient(#6a3df0,#08867f)}
+.playing .wave i.on{animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:scaleY(.7)}}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:16px}
+.play{width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 30% 30%,#8f6bff,#6a3df0 60%,#4d24c9);box-shadow:0 10px 26px rgba(106,61,240,.45);display:grid;place-items:center}
+.play svg{width:34px;height:34px;fill:#fff}
+.t{font-variant-numeric:tabular-nums;font-weight:700;color:#625e7a;min-width:4.5em}
+.dl{display:inline-block;margin-top:18px;color:#6a3df0;font-weight:700;font-size:14px}
+.foot{margin-top:14px;font-size:12px;color:#9a97ab}
+@media(prefers-reduced-motion:reduce){.playing .wave i.on{animation:none}}
+</style></head><body>
+<svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="f"><feGaussianBlur stdDeviation="28"/></filter></defs>
+<rect width="400" height="800" fill="#f4f1ff"/><g filter="url(#f)" opacity=".55"><circle cx="40" cy="90" r="120" fill="#6a3df0"/><circle cx="380" cy="230" r="110" fill="#08867f"/><circle cx="20" cy="620" r="130" fill="#d9483b"/><circle cx="370" cy="740" r="120" fill="#c98500"/></g>
+<g fill="#fff" opacity=".7"><circle cx="70" cy="300" r="3"/><circle cx="330" cy="90" r="2.5"/><circle cx="300" cy="520" r="3"/><circle cx="110" cy="460" r="2"/><circle cx="210" cy="60" r="2"/><circle cx="60" cy="720" r="2.5"/><circle cx="350" cy="380" r="2"/></g>
+<g fill="none" stroke="#6a3df0" stroke-width="2" opacity=".18"><path d="M-10 400 Q 100 340 200 400 T 410 400"/><path d="M-10 430 Q 100 370 200 430 T 410 430"/></g></svg>
+<main class="card" id="c">
+<span class="tag">Commentaire audio</span>
+<h1>${H(st.name)}</h1>
+<p class="sub">${H(epName())}${S.dossier?" · "+H(S.dossier):""}</p>
+<div class="chips">${(EP().syn?CR:[]).map(c=>`<span style="background:${({contenu:"#6a3df0",coherence:"#08867f",correction:"#d9483b",richesse:"#c98500"})[c.id]}">${H(c.s)} ${has(st,c)?LV[st.sc[c.id]]:"·"}</span>`).join("")}${TU()?`<span style="background:#c2187a">${H(TU().s)} ${trLv(st)==null?"·":LV[trLv(st)]}</span>`:""}${n!=null?`<span style="background:#1b1830">${fmt(n)}/20</span>`:""}</div>
+<div class="wave" id="w">${bars.map(v=>`<i style="height:${v}px"></i>`).join("")}</div>
+<div class="ctrl"><span class="t" id="cur">0:00</span><button class="play" id="p" aria-label="Écouter"><svg viewBox="0 0 24 24" id="ic"><path d="M8 5v14l11-7z"/></svg></button><span class="t" id="tot">${fmtT(A.dur)}</span></div>
+<a class="dl" href="${src}" download="${H(rawname(st))}">Télécharger le fichier audio</a>
+<p class="foot">Écoute ce commentaire en relisant ton bilan.</p>
+</main>
+<audio id="a" preload="metadata" src="${src}"></audio>
+<script>
+const a=document.getElementById("a"),p=document.getElementById("p"),ic=document.getElementById("ic"),bs=[...document.querySelectorAll("#w i")],c=document.getElementById("c");
+const f=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+const play='<path d="M8 5v14l11-7z"/>',pause='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+p.onclick=()=>{a.paused?a.play():a.pause();};
+a.onplay=()=>{ic.innerHTML=pause;c.classList.add("playing");};a.onpause=a.onended=()=>{ic.innerHTML=play;c.classList.remove("playing");};
+a.ontimeupdate=()=>{const d=isFinite(a.duration)&&a.duration>0?a.duration:${Math.max(1,Math.round(A.dur))};document.getElementById("cur").textContent=f(a.currentTime);const k=Math.round(a.currentTime/d*bs.length);bs.forEach((b,i)=>b.classList.toggle("on",i<k));};
+document.getElementById("w").onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),d=isFinite(a.duration)&&a.duration>0?a.duration:${Math.max(1,Math.round(A.dur))};a.currentTime=(e.clientX-r.left)/r.width*d;if(a.paused)a.play();};
+<\/script></body></html>`;
+  return new Blob([html],{type:"text/html"});}
+function renderCharts(){if(!$("statsBox").open)return;const E=EP(),U=TU(),SS=S.students;
+  const units=[...(E.syn?CR.map(c=>({u:c,col:c.col,lv:s=>has(s,c)?s.sc[c.id]:null})):[]),...(U?[{u:U,col:"--fT",lv:trLv}]:[])];
+  const bars=units.map(x=>{const cnt=[0,0,0,0,0,0];let n=0,tot=0;SS.forEach(s=>{const v=x.lv(s);if(v!=null){cnt[v]++;n++;tot+=v;}});
+    const avg=n?LV[Math.round(tot/n)]:"·";
+    return`<div class="sb"><div class="lab">${x.u.s}<span>${n?"niveau moyen "+avg+" · "+n+" copie(s)":"aucune copie"}</span></div><div class="track">${cnt.map((c,i)=>c?`<i style="width:${c/n*100}%;background:var(${KC[i]})" title="${LV[i]} : ${c}">${c/n>=0.08?LV[i]:""}</i>`:"").join("")}</div></div>`;}).join("");
+  const B=[[0,5,"0-4","--L1"],[5,8,"5-7","--L2"],[8,10,"8-9","--L3"],[10,12,"10-11","--L0"],[12,14,"12-13","--L4"],[14,16,"14-15","--fO"],[16,21,"16-20","--L5"]];
+  const F=SS.map(finalN).filter(x=>x!=null),cnt=B.map(b=>F.filter(x=>x>=b[0]&&x<b[1]).length),N=F.length;
+  let a0=-Math.PI/2,arcs="";const R=80,r=50,cx=100,cy=100;
+  if(N)cnt.forEach((c,i)=>{if(!c)return;const a1=a0+c/N*Math.PI*2-(c===N?0.0001:0),big=a1-a0>Math.PI?1:0,
+    p=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)].map(v=>v.toFixed(2)).join(" ");
+    arcs+=`<path d="M ${p(a0,R)} A ${R} ${R} 0 ${big} 1 ${p(a1,R)} L ${p(a1,r)} A ${r} ${r} 0 ${big} 0 ${p(a0,r)} Z" fill="var(${B[i][3]})"><title>${B[i][2]} : ${c}</title></path>`;a0=a1;});
+  const avg=N?fmt(Math.round(F.reduce((a,b)=>a+b,0)/N*10)/10):"·";
+  $("charts").innerHTML=`<div><h3>Niveaux par compétence</h3>${bars||'<p class="small">Aucune donnée.</p>'}<div class="leg">${LV.map((l,i)=>`<span><b style="background:var(${KC[i]})"></b>${l}</span>`).join("")}</div></div>
+  <div class="donut"><h3>Répartition des notes /20</h3><svg viewBox="0 0 200 200" role="img" aria-label="Répartition des notes">${N?arcs:`<circle cx="100" cy="100" r="65" fill="none" stroke="var(--ln)" stroke-width="30"/>`}<text x="100" y="98" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="28" fill="currentColor">${avg}</text><text x="100" y="118" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">moyenne · ${N} note(s)</text></svg>
+  <div class="leg" style="justify-content:center">${B.map((b,i)=>`<span><b style="background:var(${b[3]})"></b>${b[2]} : ${cnt[i]}</span>`).join("")}</div></div>`;}
+$("statsBox").addEventListener("toggle",()=>renderCharts());
+function setEp(k,on){const e=EP();if(k==="syn")e.syn=on;else e.tt=on?k:(e.tt===k?"":e.tt);if(!e.syn&&!e.tt){e.syn=true;toast("Il faut au moins une épreuve : synthèse remise.");}
+  save();buildTT();render();}
+$("epSyn").addEventListener("change",e=>setEp("syn",e.target.checked));
+const setLvl=v=>{S.lvl=v;for(const s of S.students){if(v==="P")for(const k in s.sc)if(s.sc[k]>4)s.sc[k]=4;
+  if(s.tr&&s.tr.lv!=null){if(v==="P"&&s.tr.lv>4)s.tr.lv=4;const L=TP()[s.tr.lv];if(!L.includes(s.tr.pts))s.tr.pts=L.length===1?L[0]:null;}}save();build();render();toast(v==="P"?"Grille de fin de Première : niveaux A1 à B2, 80 points ; traduction et transposition jusqu'à B2 (9-10).":"Grille du cycle terminal : niveaux A1 à C1, 120 points.");};
+$("lvT").addEventListener("change",()=>setLvl("T"));$("lvP").addEventListener("change",()=>setLvl("P"));
+$("epTrad").addEventListener("change",e=>setEp("trad",e.target.checked));
+$("epTransp").addEventListener("change",e=>setEp("transpo",e.target.checked));
+document.addEventListener("click",e=>{const l=e.target.closest("[data-tl]"),q=e.target.closest("[data-tp]");if(!l&&!q)return;const st=cur();if(!st)return toast("Ajoutez d'abord un élève.");
+  if(l){const i=+l.dataset.tl;st.tr=(st.tr&&st.tr.lv===i)?null:{lv:i,pts:TP()[i].length===1?TP()[i][0]:null};}
+  else{const v=+q.dataset.tp;st.tr.pts=st.tr.pts===v?null:v;}save();render();});
+/* Historique des devoirs et progression */
+const nkey=x=>String(x).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s+/g," ").trim();
+const frDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});}catch(e){return d;}};
+function renderHist(){const H=S.hist||[];
+  $("hist").innerHTML=H.length?H.map(x=>{const F=x.res.map(r=>r.f).filter(v=>v!=null),avg=F.length?fmt(r1(F.reduce((a,b)=>a+b,0)/F.length)):"·";
+    return`<li><div><b>${esc(x.title)}</b><span>${frDate(x.date)} · moyenne ${avg}/20 · ${F.length} note(s)</span></div><button type="button" class="x" data-hdel="${x.id}" title="Supprimer ce devoir" aria-label="Supprimer ce devoir">×</button></li>`;}).join(""):'<li class="empty" style="border:0;background:none;padding:0">Aucun devoir archivé.</li>';}
+let harm=null,aarm=false;
+document.addEventListener("click",e=>{const d=e.target.closest("[data-hdel]");if(!d)return;
+  if(harm!==d.dataset.hdel){harm=d.dataset.hdel;renderHist();const b=document.querySelector(`[data-hdel="${harm}"]`);if(b){b.classList.add("armed");b.textContent="✓";b.title="Confirmer la suppression";}return;}
+  S.hist=(S.hist||[]).filter(x=>x.id!==harm);harm=null;save();render();toast("Devoir supprimé de l'historique.");});
+$("archive").onclick=()=>{const b=$("archive");
+  if(!aarm){aarm=true;b.classList.add("armed");b.textContent="Confirmer : archiver et vider la grille";setTimeout(()=>{aarm=false;b.classList.remove("armed");b.textContent="Archiver ce devoir";},6000);return;}
+  aarm=false;b.classList.remove("armed");b.textContent="Archiver ce devoir";
+  const E=EP(),snap={id:uid(),title:(S.dossier||"").trim()||"Devoir sans titre",date:new Date().toISOString().slice(0,10),ep:{syn:!!E.syn,tt:E.tt||""},lvl:PRE()?"P":"T",
+    res:S.students.map(s=>({name:s.name,f:finalN(s),syn:E.syn?note(s):null,sc:E.syn?{...s.sc}:null,trLv:E.tt?trLv(s):null,trPts:E.tt?trPts(s):null}))};
+  (S.hist=S.hist||[]).push(snap);
+  for(const s of S.students){Object.assign(s,{sc:{},note:null,tr:null,br:null,tips:"",hide:[],addP:[],addM:[],addTP:[],addTM:[],edit:{},ok:false});if(AUD[s.id]){delete AUD[s.id];ADB.del(s.id);}}
+  S.dossier="";if(S.model)S.model.text="";save();render();toast(`« ${snap.title} » archivé. La grille est prête pour le devoir suivant.`);};
+function progPoints(name){const k=nkey(name),pts=[];
+  for(const x of (S.hist||[])){const r=x.res.find(y=>nkey(y.name)===k);const F=x.res.map(y=>y.f).filter(v=>v!=null);
+    pts.push({t:x.title,d:x.date,ep:x.ep,r:r||null,avg:F.length?F.reduce((a,b)=>a+b,0)/F.length:null});}
+  const s=S.students.find(y=>nkey(y.name)===k),E=EP();
+  if(s&&finalN(s)!=null){const F=S.students.map(finalN).filter(v=>v!=null);
+    pts.push({t:(S.dossier||"").trim()||"Devoir en cours",d:new Date().toISOString().slice(0,10),ep:{syn:!!E.syn,tt:E.tt||""},cur:true,
+      r:{f:finalN(s),sc:E.syn?{...s.sc}:null,trLv:E.tt?trLv(s):null},avg:F.reduce((a,b)=>a+b,0)/F.length});}
+  return pts;}
+function renderProg(){const sel=$("progStu"),H=S.hist||[];
+  $("progSum").textContent=H.length?`${H.length} devoir(s) archivé(s)`:"Archivez un devoir pour commencer le suivi.";
+  if(!$("progBox").open)return;
+  const names=S.students.map(s=>s.name),keep=sel.value||(cur()?cur().name:names[0]||"");
+  sel.innerHTML=names.map(n=>`<option${n===keep?" selected":""}>${esc(n)}</option>`).join("");
+  const name=sel.value;if(!name){$("progOut").innerHTML='<p class="small">Aucun élève.</p>';return;}
+  const P=progPoints(name).filter(p=>p.r&&p.r.f!=null||p.avg!=null);
+  if(!P.length){$("progOut").innerHTML='<p class="small">Pas encore de devoir noté pour cet élève.</p>';return;}
+  const W=640,Ht=250,L=60,R=50,T=24,B=54,n=P.length,xs=i=>n===1?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),ys=v=>T+(20-v)/20*(Ht-T-B);
+  let g="";for(const v of [0,5,10,15,20])g+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".55">${v}</text>`;
+  const av=P.map((p,i)=>p.avg!=null?[xs(i),ys(p.avg)]:null).filter(Boolean),me=P.map((p,i)=>p.r&&p.r.f!=null?[xs(i),ys(p.r.f),p.r.f]:null);
+  if(av.length>1)g+=`<polyline points="${av.map(q=>q.join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 5"/>`;
+  const mm=me.filter(Boolean);if(mm.length>1)g+=`<polyline points="${mm.map(q=>q[0]+","+q[1]).join(" ")}" fill="none" stroke="var(--fC)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  P.forEach((p,i)=>{const q=me[i];if(q)g+=`<circle cx="${q[0]}" cy="${q[1]}" r="7" fill="var(--fC)" stroke="var(--sf)" stroke-width="3"/><text x="${q[0]}" y="${q[1]-13}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fC)">${fmt(q[2])}</text>`;
+    const lab=p.t.length>16?p.t.slice(0,15)+"…":p.t;g+=`<text x="${xs(i)}" y="${Ht-B+20}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${esc(lab)}</text><text x="${xs(i)}" y="${Ht-B+35}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">${p.cur?"en cours":frDate(p.d)}</text>`;});
+  const fs=mm.map(q=>q[2]);let msg="";if(fs.length>1){const dlt=r1(fs[fs.length-1]-fs[0]);msg=dlt>0?`En progrès : +${fmt(dlt)} point(s) depuis le premier devoir.`:dlt<0?`En recul : ${fmt(dlt)} point(s) depuis le premier devoir.`:"Note stable depuis le premier devoir.";}
+  const rows=[...CR.map(c=>({l:c.s,f:p=>p.r&&p.r.sc&&p.r.sc[c.id]!=null?p.r.sc[c.id]:null})),
+    {l:"Traduction",f:p=>p.ep&&p.ep.tt==="trad"&&p.r&&p.r.trLv!=null?p.r.trLv:null},{l:"Transposition",f:p=>p.ep&&p.ep.tt==="transpo"&&p.r&&p.r.trLv!=null?p.r.trLv:null}]
+    .filter(rw=>P.some(p=>rw.f(p)!=null));
+  const chip=v=>v==null?'<span class="small">·</span>':`<span class="pchip" style="background:var(${KC[v]})">${LV[v]}</span>`;
+  $("progOut").innerHTML=`<svg class="pchart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Notes de ${esc(name)} au fil des devoirs">${g}</svg>
+  <div class="leg"><span><b style="background:var(--fC)"></b>${esc(name)}</span><span><b style="background:currentColor;opacity:.35"></b>moyenne de la classe</span></div>
+  ${msg?`<p class="pmsg">${msg}</p>`:""}
+  <div class="scroll" style="margin-top:12px"><table class="ptab"><tr><th>Compétence</th>${P.map(p=>`<th>${esc(p.t.length>14?p.t.slice(0,13)+"…":p.t)}</th>`).join("")}</tr>
+  ${rows.map(rw=>`<tr><td>${rw.l}</td>${P.map(p=>`<td>${chip(rw.f(p))}</td>`).join("")}</tr>`).join("")}
+  <tr><td><b>Note /20</b></td>${P.map(p=>`<td><b>${p.r&&p.r.f!=null?fmt(p.r.f):"·"}</b></td>`).join("")}</tr></table></div>`;}
+$("progBox").addEventListener("toggle",()=>renderProg());
+$("progStu").addEventListener("change",()=>renderProg());
+S=load();build();render();
+}
+</script>
+</body>
+</html>

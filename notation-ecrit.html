@@ -65,6 +65,8 @@
     filter:drop-shadow(0 3px 8px rgba(0,0,0,.28));
   }
   .brand-mark svg{width:100%;height:100%;display:block;}
+  header.topbar .brand-mark{width:54px;height:54px;transition:transform .15s;}
+  header.topbar a.brand-mark:hover{transform:translateY(-2px) rotate(-3deg);}
   header.topbar h1{font-size:1.3rem;margin:0;color:#fff;letter-spacing:-.01em;}
   header.topbar .sub{font-size:.82rem;opacity:.82;font-weight:400;margin-top:1px;}
   header.topbar .rgpd-note{color:#eaf8f6;font-size:.74rem;opacity:.9;background:rgba(255,255,255,.1);padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);}
@@ -416,13 +418,36 @@
   .crit-help{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:var(--primary-soft);font-size:.76rem;line-height:1.4;color:var(--text);}
   .crit-help b{color:var(--primary-dark);}
 .off-ref{margin-top:.5rem;font-size:.82rem;color:#444}.off-ref p{margin:.3rem 0}
+  /* Charte MissD : logo commun */
+  .md-home{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;color:#14205a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none;box-shadow:inset 0 -4px 0 #c8102e,0 3px 10px rgba(0,0,0,.25);transition:transform .15s;}
+  .md-home:hover{transform:translateY(-2px);}
+  .p-md{flex:none;width:34px;height:34px;border-radius:8px;background:#fff;color:#14205a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(.72rem*var(--z,1));box-shadow:inset 0 -3px 0 #c8102e;}
+  .p-header > .p-hl{display:flex;align-items:center;gap:12px;min-width:0;}
+  .p-ico{flex:none;width:40px;height:40px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));}.p-ico svg{width:100%;height:100%;display:block;}
+  /* Charte MissD : dégradés plus riches, mêmes couleurs */
+  header.topbar{background:radial-gradient(560px 230px at 90% -35%,rgba(255,255,255,.24),transparent 60%),radial-gradient(460px 220px at 6% 140%,rgba(221,138,63,.30),transparent 62%),linear-gradient(115deg,#0c433c 0%,#19675d 36%,#2fb5a5 80%,#7fd8cb 112%);position:relative;padding-bottom:26px;}
+  header.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#d6564a 0 12.5%,#e0793a 12.5% 25%,#e1912f 25% 37.5%,#e2a52f 37.5% 50%,#cbbe3c 50% 62.5%,#9dbd3f 62.5% 75%,#63ab5b 75% 87.5%,#2e8b57 87.5%);}
+  nav.tabs button.active{background:linear-gradient(120deg,#19675d,#2fb5a5);}
+  .btn-primary{background:linear-gradient(120deg,#19675d,#2fb5a5);border-color:#19675d;}
+  .btn-primary:hover{background:linear-gradient(120deg,#0c433c,#19675d);}
+  .card{background:linear-gradient(90deg,#19675d,#2fb5a5 60%,rgb(221,138,63)) top/100% 4px no-repeat,var(--card);}
+  .competence-block.cat{background:linear-gradient(100deg,var(--cf,#fff) 0%,#fff 60%);}
+  .tpl-comp summary{background:linear-gradient(100deg,var(--cf),#fff 85%);}
+  .crit-comp.cat{background:linear-gradient(100deg,var(--cf),#fff);}
+  .p-header{background:linear-gradient(120deg,#0c433c,#19675d 45%,#239a8b);position:relative;padding-bottom:14px;overflow:hidden;}
+  .p-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#d6564a 0 12.5%,#e0793a 12.5% 25%,#e1912f 25% 37.5%,#e2a52f 37.5% 50%,#cbbe3c 50% 62.5%,#9dbd3f 62.5% 75%,#63ab5b 75% 87.5%,#2e8b57 87.5%);}
+  .ax-mot{margin-top:14px;padding:12px;border-radius:10px;background:#eef9f8;border:1px dashed #19675d55;}
+  .ax-mot label{display:block;font-weight:700;margin-bottom:6px;}
+  .ax-mot textarea{min-height:80px;}
+  .p-mot{margin-top:6px;border-radius:8px;padding:7px 10px;background:#eef9f8;border-left:3px solid #19675d;font-size:calc(.66rem*var(--z,1));line-height:1.3;white-space:pre-line;}
+  .p-mot h4{font-size:calc(.64rem*var(--z,1));margin:0 0 4px;text-transform:uppercase;letter-spacing:.02em;color:#19675d;}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
-    <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb5a5"/><stop offset="1" stop-color="#0e5a57"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gb)"/><rect x="104" y="80" width="250" height="340" rx="34" fill="#fff"/><rect x="146" y="140" width="166" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="188" width="166" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="236" width="120" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="284" width="140" height="20" rx="10" fill="#b4dad5"/><g transform="rotate(38 372 330)"><rect x="346" y="190" width="52" height="170" rx="10" fill="#e2a52f"/><rect x="346" y="164" width="52" height="40" rx="12" fill="#d6564a"/><polygon points="346,360 398,360 372,418" fill="#f6e3bb"/><polygon points="361,391 383,391 372,418" fill="#0e5a57"/></g></svg></div>
+    <a class="brand-mark" href="index.html" title="Accueil des grilles" aria-label="Retour à l'accueil des grilles"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb5a5"/><stop offset="1" stop-color="#0e5a57"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#gb)"/><rect x="104" y="80" width="250" height="340" rx="34" fill="#fff"/><rect x="146" y="140" width="166" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="188" width="166" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="236" width="120" height="20" rx="10" fill="#b4dad5"/><rect x="146" y="284" width="140" height="20" rx="10" fill="#b4dad5"/><g transform="rotate(38 372 330)"><rect x="346" y="190" width="52" height="170" rx="10" fill="#e2a52f"/><rect x="346" y="164" width="52" height="40" rx="12" fill="#d6564a"/><polygon points="346,360 398,360 372,418" fill="#f6e3bb"/><polygon points="361,391 383,391 372,418" fill="#0e5a57"/></g></svg></a>
     <div>
       <h1>Notation expression écrite avec feedbacks</h1>
       <div class="sub">Fiches d'évaluation modulables, repères CECRL</div>
@@ -585,6 +610,7 @@
 /* ============================================================
    MODELE DE DONNEES
    ============================================================ */
+const BRAND_SVG = (document.querySelector('header.topbar .brand-mark') || {innerHTML:''}).innerHTML;
 const LEVELS = [
   {code:'A1', pts:1, color:'#d6564a'},{code:'A2', pts:2, color:'#e0793a'},{code:'A2+',pts:3, color:'#e1912f'},{code:'B1', pts:4, color:'#e2a52f'},
   {code:'B1+',pts:5, color:'#cbbe3c'},{code:'B2', pts:6, color:'#9dbd3f'},{code:'B2+',pts:7, color:'#63ab5b'},{code:'C1', pts:8, color:'#2e8b57'}
@@ -1733,6 +1759,7 @@ function renderSession(){
         niveauViseLabel: LEVELS[targetIdx].code,
         criteres: critDetails,
         axes,
+        motProf: choix.mot || '',
         /* données brutes, pour pouvoir rouvrir la fiche et la modifier */
         modeleId: tpl.id,
         critIds: tpl.critereIds.slice(),
@@ -1889,6 +1916,7 @@ function pickAxes(fiche, prenom, score, ancienne){
       <div class="ax-list">${items.map((it, i) => `<div class="ax-item${coche(it, i) ? '' : ' off'}" data-i="${i}">
         <label><input type="checkbox" class="ax-chk"${coche(it, i) ? ' checked' : ''}> ${esc(it.c.libelle)} <span class="ax-gap">(${esc(it.c.levelCode)})</span></label>
         <textarea class="ax-txt">${esc(texte(it))}</textarea></div>`).join('')}</div>
+      <div class="ax-mot"><label for="ax-mot">Mot du professeur <span class="muted">(facultatif : case libre, affichée telle quelle sur la fiche de l'élève)</span></label><textarea id="ax-mot" placeholder="Ton retour personnel à l'élève…">${esc((ancienne && ancienne.motProf) || '')}</textarea></div>
       <div class="modal-actions"><button class="btn" type="button" id="ax-cancel">Annuler</button><button class="btn btn-primary" type="button" id="ax-ok">${ancienne ? 'Enregistrer les modifications' : 'Valider la fiche'}</button></div></div>`;
     document.body.appendChild(back);
     back.querySelectorAll('.ax-chk').forEach(ch => ch.addEventListener('change', () => ch.closest('.ax-item').classList.toggle('off', !ch.checked)));
@@ -1906,7 +1934,7 @@ function pickAxes(fiche, prenom, score, ancienne){
       let n = parseFloat(String(back.querySelector('#ax-score').value).replace(',', '.'));
       if (isNaN(n)) n = score;
       n = Math.max(0, Math.min(20, Math.round(n * 2) / 2));
-      close({ axes: out, note: n });
+      close({ axes: out, note: n, mot: back.querySelector('#ax-mot').value.trim() });
     });
   });
 }
@@ -1951,12 +1979,12 @@ function fichePageHTML(fiche){
   return `
     <div class="print-page">
       <div class="p-header">
-        <div>
+        <div class="p-hl"><div class="p-ico">${BRAND_SVG}</div><div>
           <div class="p-title">${esc(fiche.titreSeance || 'Évaluation écrite')}</div>
           <div class="p-sub">${esc(fiche.modeleNom)} · ${esc(fiche.typeActivite)}</div>
           <div class="p-sub">Élève : <strong>${esc(fiche.prenom)}</strong> · Évaluation du ${esc(dossierDateFR(fiche.date) || fiche.date)}${fiche.niveauViseLabel ? ' · Niveau visé : ' + esc(fiche.niveauViseLabel) : ''}</div>
           <div class="p-legend"><b>Repère des niveaux (CECRL)</b>${LEVELS.map((l,i)=>`<span class="p-level-pill${i===tIdx?' cible':''}" style="background:${l.color};">${l.code}</span>`).join('')}<span>Entouré : niveau visé</span></div>
-        </div>
+        </div></div>
         <div class="p-score-badge" style="color:${scoreColor(fiche.score)};">
           <div class="num">${fiche.score}</div>
           <div class="lbl">/ 20</div>
@@ -1973,6 +2001,7 @@ function fichePageHTML(fiche){
           ${axes.length ? `<ul>${axes.map(a=>`<li><strong>${esc(a.libelle)}</strong>${esc(axeHead(a))} : ${esc(a.texte)}</li>`).join('')}</ul>` : (faibles.length ? '' : '<div>Tous les critères atteignent ou dépassent le niveau visé. Excellent travail.</div>')}
         </div>
       </div>
+      ${fiche.motProf ? `<div class="p-mot"><h4>Mot du professeur</h4>${esc(fiche.motProf)}</div>` : ''}
       <div class="p-footer">Made by MissD - Co-créé avec IA générative - RGPD</div>
     </div>
   `;
@@ -2055,17 +2084,21 @@ function pdfLayout(f, sc, forts, faibles){
 
   /* bandeau : titre, élève, date de l'évaluation, niveau visé, note */
   const hx = M, hy = PDF_MT, hw = W - 2 * M;
-  const tw = hw - 32 - 62;
+  const tw = hw - 32 - 62 - 40;
   const titre = pdfWrap(f.titreSeance || 'Évaluation écrite', 14, true, tw).slice(0, 2);
   const HH = 84 + (titre.length - 1) * 16;
   ops.push(`q ${rr(hx, hy, hw, HH, 10)} W n /Sh1 sh Q`);
   let y = hy + 22;
-  titre.forEach(l => { text(l, hx + 16, y, 'F2', 14, '#ffffff'); y += 16; });
+  /* pictogramme de la grille : feuille, lignes et crayon */
+  ops.push(`1 1 1 rg ${rr(hx + 15, hy + 11, 24, 32, 5)} f`);
+  [14, 14, 10, 12].forEach((w, k) => rect(hx + 19, hy + 17 + k * 5.6, w, 2.6, '#b4dad5', 1.3));
+  rect(hx + 37, hy + 22, 5, 17, '#e2a52f', 1.5); rect(hx + 37, hy + 19, 5, 4, '#d6564a', 1.5);
+  titre.forEach(l => { text(l, hx + 54, y, 'F2', 14, '#ffffff'); y += 16; });
   y = Math.max(y, hy + 36);
   const sub = [f.modeleNom, f.typeActivite].filter(Boolean).join(' · ');
-  text(pdfWrap(sub, 8.6, false, tw)[0] || '', hx + 16, y, 'F1', 8.6, '#d2efeb');
+  text(pdfWrap(sub, 8.6, false, tw)[0] || '', hx + 54, y, 'F1', 8.6, '#d2efeb');
   const d = dossierDateFR(f.date) || f.date || '';
-  text(pdfWrap(`Élève : ${f.prenom}  ·  Évaluation du ${d}${f.niveauViseLabel ? '  ·  Niveau visé : ' + f.niveauViseLabel : ''}`, 8.8, true, tw)[0], hx + 16, y + 12.5, 'F2', 8.8, '#ffffff');
+  text(pdfWrap(`Élève : ${f.prenom}  ·  Évaluation du ${d}${f.niveauViseLabel ? '  ·  Niveau visé : ' + f.niveauViseLabel : ''}`, 8.8, true, tw)[0], hx + 54, y + 12.5, 'F2', 8.8, '#ffffff');
   const cx = hx + hw - 16 - 26, cy = hy + 38;
   ops.push(`1 1 1 rg ${rr(cx - 26, cy - 26, 52, 52, 26)} f`);
   center(String(f.score), cx, cy + 3, 'F2', 17, scoreColor(f.score), true);
@@ -2132,6 +2165,8 @@ function pdfLayout(f, sc, forts, faibles){
   const bh = Math.max(bl.h, br.h);
   const footTop = H - PDF_MT - 14;
   const by = y + 8;
+  /* frise des niveaux sous le bandeau */
+  LEVELS.forEach((lv, i) => rect(hx + 10 + i * (hw - 20) / LEVELS.length, hy + HH - 3, (hw - 20) / LEVELS.length, 3, lv.color));
   let bx = M;
   [bl, br].forEach((b, i) => {
     const x = bx; bx += b.colW + gap;
@@ -2149,9 +2184,17 @@ function pdfLayout(f, sc, forts, faibles){
       ty += 10.8 * sc;
     });
   });
+  let yEnd = by + bh;
+  if (f.motProf){
+    const ml = pdfWrap(f.motProf, 8.6 * sc, false, W - 2 * M - 26), mh = 15 + ml.length * 10.8 * sc + 8, my = yEnd + 8;
+    rect(M, my, W - 2 * M, mh, '#19675d', 6); rect(M + 3, my, W - 2 * M - 3, mh, '#eef9f8', 5);
+    text('MOT DU PROFESSEUR', M + 13, my + 13, 'F2', 8, '#19675d');
+    ml.forEach((l, i) => text(l, M + 13, my + 13 + 12 * sc + i * 10.8 * sc, 'F1', 8.6 * sc, '#1c2b36'));
+    yEnd = my + mh;
+  }
   rect(M, footTop, W - 2 * M, 0.7, '#dbe8e7');
   center('Made by MissD - Co-créé avec IA générative - RGPD', W / 2, footTop + 10, 'F1', 7, '#9aaeab');
-  return { ops, y: by + bh, hh: HH };
+  return { ops, y: yEnd, hh: HH };
 }
 function pdfBuild(ops, hh){
   const W = PDF_PW, H = PDF_PH;
@@ -2165,7 +2208,7 @@ function pdfBuild(ops, hh){
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>',
-    `<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [${x0} ${y0} ${x1} ${y1}] /Function << /FunctionType 2 /Domain [0 1] /C0 [${pdfRGB('#1b6d62')}] /C1 [${pdfRGB('#114c44')}] /N 1 >> /Extend [true true] >>`
+    `<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [${x0} ${y0} ${x1} ${y1}] /Function << /FunctionType 2 /Domain [0 1] /C0 [${pdfRGB('#0c433c')}] /C1 [${pdfRGB('#239a8b')}] /N 1 >> /Extend [true true] >>`
   ];
   let out = '%PDF-1.4\n'; const offs = [];
   objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
